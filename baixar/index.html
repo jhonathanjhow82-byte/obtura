@@ -84,7 +84,11 @@ small a,p a{color:var(--branco)}
   let os = q.get('os') === 'windows' ? 'windows' : 'mac';
   if (!f.celular && (f.os === 'mac' || f.os === 'windows')) os = f.os;
   const l = /^[a-z0-9]{6,40}$/.test(q.get('l') || '') ? q.get('l') : undefined;
-  const track = (ev, data) => { try { window.fbq && fbq('trackCustom', ev, data); } catch(e){} };
+  // consent.js liga o pixel com defer, depois deste script: o que sai antes espera o pixel (antes o AbriuLinkEnviado
+  // se perdia, 11 eventos em 30 dias)
+  const fire = (ev, data) => { try { window.fbq && fbq('trackCustom', ev, data); } catch(e){} };
+  const track = (ev, data) => { if (window.fbq) fire(ev, data);
+    else document.addEventListener('obtura:consent', () => fire(ev, data), {once: true}); };
   const tag = (k, v) => { try { window.clarity && clarity('set', k, v); } catch(e){} };
 
   f.send('abriu_link', os, {l});
@@ -116,14 +120,12 @@ small a,p a{color:var(--branco)}
   let counted = false;
   const baixou = () => { if (counted) return; counted = true;
     f.send('baixou_do_link', os, {l});
-    try { window.fbq && fbq('track', 'Lead', {content_name: 'download_' + os, content_category: 'link_enviado'}); } catch(e){}
     track('Download', {os, dispositivo: 'computador', origem: 'link_enviado'});
     tag('baixou', os);
     try { window.gtag && gtag('event', 'conversion', {send_to: 'AW-18558939916/twg9CMbU8LIdEIzmy5FF'}); } catch(e){} };
   a.addEventListener('click', baixou);
   document.getElementById('baixarDireto').addEventListener('click', () => { if (counted) return; counted = true;
     f.send('baixou_do_link', 'windows_direto', {l});
-    try { window.fbq && fbq('track', 'Lead', {content_name: 'download_windows_direto', content_category: 'link_enviado'}); } catch(e){}
     track('Download', {os: 'windows_direto', dispositivo: 'computador', origem: 'link_enviado'});
     tag('baixou', 'windows_direto');
     try { window.gtag && gtag('event', 'conversion', {send_to: 'AW-18558939916/twg9CMbU8LIdEIzmy5FF'}); } catch(e){} });

@@ -586,8 +586,12 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
     $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
     $('#shMail').href = 'mailto:?subject=' + encodeURIComponent(`Obtura para ${NOMES[os]}`) + '&body=' + encodeURIComponent(t);
   };
-  const sent = how => { try {
-    window.fbq && fbq('track', 'Lead', {content_name: 'link_celular_' + how, content_category: 'celular'});
+  // Lead (o resultado da campanha) uma vez por pessoa por visita: tocar no WhatsApp e depois no e-mail, ou clicar duas
+  // vezes em Baixar, contava dois e ensinava o Meta a achar quem toca em botão, não quem baixa (27/11/2026)
+  const lead = data => { if (!window.fbq) return;   // sem o ok dos cookies não saiu nada: não gasta a vez
+    try { if (sessionStorage.getItem('obtura_lead')) return; sessionStorage.setItem('obtura_lead', '1'); } catch(e){}
+    try { window.fbq && fbq('track', 'Lead', data, {eventID: 'lead-' + (linkId || Date.now().toString(36))}); } catch(e){} };
+  const sent = how => { lead({content_name: 'link_celular_' + how, content_category: 'celular'}); try {
     window.fbq && fbq('trackCustom', 'LinkCelular', {meio: how, os: sheetOs});
     window.clarity && clarity('set', 'link_celular', how + '_' + sheetOs); } catch(e){}
     linkSent = true; window.funil && funil.send('link_enviado', how + '_' + sheetOs, {l: linkId}); };
@@ -669,7 +673,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
     const os = a.dataset.os;
     // (no celular o toque só abre a escolha de como mandar o link: não é um download)
     if (isMobile) { track('AbriuEnvioCelular', {os}, true); tag('abriu_envio', os); window.funil && funil.send('abriu_envio', os, {l: linkId}); return; }
-    track('Lead', {content_name: 'download_' + os, content_category: device});
+    lead({content_name: 'download_' + os, content_category: device});
     track('Download', {os, dispositivo: device}, true);
     tag('baixou', os); step('download', os);
     try { window.gtag && gtag('event', 'conversion', {send_to: 'AW-18558939916/twg9CMbU8LIdEIzmy5FF'}); } catch(e){}
@@ -678,7 +682,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   const direto = $('#dlWinDireto');
   if (isMobile) $('#winDireto').hidden = true;
   else direto.addEventListener('click', () => {
-    track('Lead', {content_name: 'download_windows_direto', content_category: device});
+    lead({content_name: 'download_windows_direto', content_category: device});
     track('Download', {os: 'windows_direto', dispositivo: device}, true);
     tag('baixou', 'windows_direto'); step('download', 'windows_direto');
     try { window.gtag && gtag('event', 'conversion', {send_to: 'AW-18558939916/twg9CMbU8LIdEIzmy5FF'}); } catch(e){}
