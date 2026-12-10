@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Entrar no Obtura</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0B0B0F; color: #F2EEF8;
+    font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  p { opacity: .75; margin: 0; }
+</style>
+</head>
+<body>
+<main><p id="msg">Abrindo o login…</p></main>
+<script>
+// Ponte do app Obtura para o login com Google/Apple: a janela de login do macOS começa aqui (o aviso do sistema
+// mostra este endereço em vez do código do servidor). A página só monta o endereço do servidor do Obtura com três
+// valores conferidos e não leva para nenhum outro lugar.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var provedor = q.get("provedor"), porta = q.get("porta"), desafio = q.get("desafio");
+  var ok = (provedor === "google" || provedor === "apple")
+    && /^[0-9]{4,5}$/.test(porta || "") && +porta >= 1024 && +porta <= 65535
+    && /^[A-Za-z0-9_-]{43}$/.test(desafio || "");
+  if (!ok) {
+    document.getElementById("msg").textContent = "Link de login inválido. Volte ao Obtura e clique de novo em Continuar.";
+    return;
+  }
+  var volta = "http://127.0.0.1:" + porta + "/obtura-login";
+  var url = "https://oqclsemdwzpsdyjbfxyh.supabase.co/auth/v1/authorize?provider=" + provedor
+    + "&redirect_to=" + encodeURIComponent(volta)
+    + "&code_challenge=" + encodeURIComponent(desafio) + "&code_challenge_method=s256"
+    + (provedor === "apple" ? "&scopes=name%20email" : "");
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
