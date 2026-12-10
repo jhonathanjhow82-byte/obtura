@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exportação sem erro: sRGB, TIFF 16 bits e nitidez de saída · Obtura</title>
+<meta name="description" content="Exportação de fotos sem erro: quando usar sRGB, Adobe RGB ou TIFF 16 bits, quantos pixels exportar e como aplicar nitidez de saída.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://obturaapp.com.br/blog/exportacao-de-fotos/">
+<meta name="theme-color" content="#0B0B0F">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Obtura">
+<meta property="og:title" content="Exportação sem erro: sRGB, TIFF 16 bits e nitidez de saída"><meta property="og:description" content="Exportação de fotos sem erro: quando usar sRGB, Adobe RGB ou TIFF 16 bits, quantos pixels exportar e como aplicar nitidez de saída.">
+<meta property="og:url" content="https://obturaapp.com.br/blog/exportacao-de-fotos/"><meta property="og:image" content="https://obturaapp.com.br/img/blog/exportacao-de-fotos.jpg">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://obturaapp.com.br/img/blog/exportacao-de-fotos.jpg">
+<link rel="icon" href="../../img/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Exportação sem erro: sRGB, TIFF 16 bits e nitidez de saída", "description": "Exportação de fotos sem erro: quando usar sRGB, Adobe RGB ou TIFF 16 bits, quantos pixels exportar e como aplicar nitidez de saída.", "image": "https://obturaapp.com.br/img/blog/exportacao-de-fotos.jpg", "inLanguage": "pt-BR", "url": "https://obturaapp.com.br/blog/exportacao-de-fotos/", "mainEntityOfPage": "https://obturaapp.com.br/blog/exportacao-de-fotos/", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "Equipe Obtura"}, "publisher": {"@type": "Organization", "name": "Obtura", "logo": {"@type": "ImageObject", "url": "https://obturaapp.com.br/img/logo.png"}}}</script>
+<style>
+@font-face{font-family:'Cormorant';src:url('../../fonts/Cormorant.ttf') format('truetype');font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0B0B0F}
+body{color:#DCD7E3;font:17px/1.7 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+ font-variant-numeric:lining-nums}
+main{max-width:720px;margin:0 auto;padding:40px 20px 90px}
+a{color:#F2EEF8}
+.volta{display:inline-block;margin-bottom:34px;color:#96929E;text-decoration:none;font-size:15px}
+.logo{height:44px;display:block;margin-bottom:26px}
+.cat{font-size:12px;letter-spacing:.2em;color:#96929E;font-weight:600}
+h1{font-family:Cormorant,Georgia,serif;font-weight:700;font-size:40px;line-height:1.08;color:#F2EEF8;margin:10px 0 14px;
+ text-transform:uppercase;letter-spacing:.03em}
+.sub{color:#BDB6C9;font-size:19px;line-height:1.55}
+.autor{color:#96929E;font-size:14px;margin:18px 0 30px;padding-bottom:26px;border-bottom:1px solid #46434E}
+h2{font-family:Cormorant,Georgia,serif;font-weight:700;font-size:27px;line-height:1.15;color:#F2EEF8;text-transform:uppercase;
+ letter-spacing:.04em;margin:44px 0 12px}
+h3{font-size:18px;color:#F2EEF8;margin:26px 0 6px}
+p{margin:0 0 16px}
+strong{color:#F2EEF8;font-weight:600}
+em{color:#E6DFF5}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin-bottom:6px}
+.tab{overflow-x:auto;margin:8px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:#F2EEF8;font-weight:600;border-bottom:1px solid #46434E;padding:8px 10px}
+td{border-bottom:1px solid #24212B;padding:8px 10px;vertical-align:top}
+.exe{background:#16141B;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px 24px 8px;margin:28px 0}
+.exe-t{font-family:Cormorant,Georgia,serif;font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.05em;
+ color:#F2EEF8;margin-bottom:10px}
+.cta-box{margin:50px 0 0;padding:30px 26px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#121117;text-align:center}
+.cta-box p{color:#BDB6C9}
+.cta{display:inline-block;margin-top:8px;padding:14px 28px;border-radius:999px;background:#F2EEF8;color:#0B0B0F;font-weight:600;
+ text-decoration:none}
+.leia{margin:44px 0 0}.leia ul{margin-bottom:20px}.leia .volta{margin:0}
+.cta-sub{display:block;margin-top:10px;font-size:14px;color:#96929E}
+@media(max-width:520px){h1{font-size:32px}h2{font-size:23px}body{font-size:16.5px}table{font-size:13.5px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body>
+<main>
+<a class="volta" href="../">← Blog do Obtura</a>
+<img class="logo" src="../../img/logo.png" alt="Obtura">
+<div class="cat">EDIÇÃO E FLUXO · 12 MIN DE LEITURA</div>
+<h1>Exportação sem erro: sRGB, TIFF 16 bits e nitidez de saída</h1>
+<p class="sub">Espaço de cor, formato, tamanho em pixels, qualidade do JPEG e nitidez para tela e papel. Um padrão de exportação para cada destino, explicado sem mistério.</p>
+<div class="autor">Por Equipe Obtura</div>
+<p>Você passa dias editando um casamento, a pele está no ponto, o céu do pôr do sol está lindo. Aí a galeria vai para o ar e alguém comenta que as fotos estão "lavadas", ou o laboratório devolve um álbum com o céu em faixas, ou o Instagram transforma a foto em uma papa sem detalhe. Em quase todos esses casos o problema não está na edição. Está na <strong>exportação de fotos</strong>, a última etapa, aquela que muita gente faz no automático.</p>
+<p>A boa notícia: exportação não depende de talento, depende de padrão. Depois que você entende quatro decisões (espaço de cor, formato e profundidade de bits, tamanho em pixels e nitidez de saída), dá para montar predefinições uma vez e nunca mais errar.</p>
+<h2>As quatro decisões de toda exportação</h2>
+<p>Toda vez que você exporta, está respondendo a quatro perguntas, mesmo que não perceba:</p>
+<ol start="1"><li><strong>Em que espaço de cor?</strong> sRGB, Adobe RGB, Display P3 ou ProPhoto RGB.</li><li><strong>Em que formato e com quantos bits?</strong> JPEG de 8 bits ou TIFF de 16 bits, na maioria dos casos.</li><li><strong>Com quantos pixels?</strong> O original ou redimensionado para um destino.</li><li><strong>Com que nitidez de saída?</strong> Para tela, papel brilhante ou papel fosco.</li></ol>
+<p>O erro mais comum é usar a mesma resposta para tudo. A galeria do cliente, o post do Instagram e o arquivo do álbum têm necessidades diferentes.</p>
+<h2>Espaço de cor: por que sRGB é o padrão para tela</h2>
+<p>Um espaço de cor define <strong>quais cores um arquivo consegue representar</strong> e como os números RGB de cada pixel devem ser interpretados. O mesmo valor, por exemplo R 200, G 150, B 120, significa uma cor em sRGB e outra, mais saturada, em Adobe RGB. É o perfil ICC embutido no arquivo que diz ao programa como ler esses números.</p>
+<div class="tab"><table><thead><tr><th>Espaço</th><th>Tamanho da gama</th><th>Onde faz sentido</th></tr></thead><tbody><tr><td>sRGB</td><td>Menor, mas universal</td><td>Galeria on-line, celular, WhatsApp, redes sociais, a maioria dos laboratórios de varejo</td></tr><tr><td>Display P3</td><td>Maior que sRGB, principalmente em vermelhos e verdes</td><td>Telas de iPhone, iPad e Mac; uso ainda restrito fora desse ecossistema</td></tr><tr><td>Adobe RGB</td><td>Maior que sRGB, principalmente em verdes e cianos</td><td>Impressão profissional quando o laboratório pede</td></tr><tr><td>ProPhoto RGB</td><td>Muito maior, inclui cores que nenhuma tela mostra</td><td>Edição e arquivos intermediários de 16 bits, nunca entrega final</td></tr></tbody></table></div>
+<p>O problema de entregar em Adobe RGB ou ProPhoto é que <strong>nem todo programa respeita o perfil</strong>. Um visualizador ou aplicativo sem gerenciamento de cor ignora o perfil e lê os números como se fossem sRGB. Resultado: as cores parecem desbotadas, a pele fica acinzentada, o verde da grama perde força. É a famosa foto "lavada".</p>
+<p>Já o sRGB é o que quase todo dispositivo assume quando não sabe o que fazer. Por isso, para tudo que vai para tela, a resposta é <strong>sRGB, com o perfil embutido</strong>. Você não perde nada perceptível em um casamento típico: tons de pele, vestidos brancos e ternos escuros cabem com folga na gama sRGB. As cores que ficam de fora são extremos, como um azul de neon ou um verde muito saturado.</p>
+<p>E o Display P3? Ele é real e as telas da Apple mostram essa gama, mas a foto vai circular por WhatsApp, Android, computador da tia e galeria on-line. O sRGB continua sendo a aposta segura para entrega.</p>
+<h2>TIFF 16 bits ou JPEG: quando usar cada um</h2>
+<h3>JPEG: 8 bits e compressão com perda</h3>
+<p>O JPEG guarda 8 bits por canal, ou seja, 256 níveis de cada cor. Para uma foto final, vista em tela ou impressa, isso basta. O JPEG também comprime descartando informação, e a qualidade controla quanto ele descarta.</p>
+<p>Na prática:</p>
+<ul><li><strong>Qualidade entre 80 e 90</strong> (na escala de 0 a 100) é visualmente igual a 100 para quase todas as fotos, com arquivos bem menores.</li><li><strong>Qualidade 100</strong> faz sentido para arquivos que vão para impressão ou que o cliente pode recortar muito.</li><li><strong>Nunca reabra e salve um JPEG várias vezes.</strong> Cada salvamento comprime de novo e acumula artefatos.</li></ul>
+<h3>TIFF 16 bits: o arquivo de trabalho</h3>
+<p>O TIFF de 16 bits guarda 65.536 níveis por canal e não perde nada na compressão (quando comprimido, usa compressão sem perda, como LZW ou ZIP). É o formato certo quando a foto <strong>ainda vai ser trabalhada</strong>: retoque pesado no Photoshop, composição, troca de fundo, gradação de cor forte.</p>
+<p>Por que 16 bits importa? Porque ajustes fortes "esticam" os tons. Em 8 bits, um céu degradê esticado pode mostrar faixas visíveis (banding), já que não há níveis intermediários suficientes. Em 16 bits, sobra informação para o ajuste.</p>
+<p>Duas regras práticas:</p>
+<ul><li><strong>ProPhoto RGB só com 16 bits.</strong> Uma gama tão grande em 8 bits deixa poucos níveis entre uma cor e outra, e o banding aparece fácil.</li><li><strong>O TIFF é pesado.</strong> Uma foto de 24 megapixels em TIFF 16 bits sem compressão ocupa cerca de 144 MB (24 milhões de pixels × 3 canais × 2 bytes). Use para as fotos que realmente vão ser retocadas, não para o casamento inteiro.</li></ul>
+<h2>Tamanho em pixels: exporte para o destino</h2>
+<p>Quantidade de pixels é o que importa. O valor de "ppi" ou "dpi" gravado no arquivo é só uma informação para a impressão: ele não muda a imagem. Uma foto de 6000 × 4000 px é a mesma foto marcada com 72 ou 300 ppi.</p>
+<p>Para saber quantos pixels a impressão precisa, multiplique o tamanho em polegadas (cm ÷ 2,54) pela resolução de impressão, geralmente 300 ppi para ver de perto:</p>
+<div class="tab"><table><thead><tr><th>Impressão</th><th>Polegadas</th><th>Pixels a 300 ppi</th></tr></thead><tbody><tr><td>10 × 15 cm</td><td>3,9 × 5,9</td><td>1181 × 1772</td></tr><tr><td>20 × 30 cm</td><td>7,9 × 11,8</td><td>2362 × 3543</td></tr><tr><td>Lâmina de álbum 30 × 30 cm (uma página)</td><td>11,8 × 11,8</td><td>3543 × 3543</td></tr><tr><td>Lâmina aberta 60 × 30 cm</td><td>23,6 × 11,8</td><td>7087 × 3543</td></tr><tr><td>Quadro 60 × 90 cm (visto de longe)</td><td>23,6 × 35,4</td><td>150 ppi já atende: 3543 × 5315</td></tr></tbody></table></div>
+<p>Repare que uma câmera de 24 megapixels (6000 × 4000) dá conta de quase tudo, inclusive de um quadro grande visto a distância. <strong>Não aumente a foto na exportação</strong> "para ficar com mais qualidade": aumentar não cria detalhe, só deixa o arquivo maior. Se o laboratório precisar de mais, ele mesmo amplia.</p>
+<p>Para tela, o raciocínio é outro: a foto vai ser vista em um celular ou monitor, e arquivos gigantes só deixam a galeria lenta.</p>
+<ul><li><strong>Galeria on-line:</strong> lado maior entre 2048 e 4000 px. Muitas galerias geram as versões de tela sozinhas e guardam o original para download; nesse caso, envie a versão grande e deixe a galeria redimensionar.</li><li><strong>Instagram:</strong> 1080 px de largura. Vertical 4:5 = 1080 × 1350 px. O aplicativo recomprime tudo; mandar no tamanho certo evita que ele redimensione de forma pior.</li><li><strong>WhatsApp e prévia rápida:</strong> lado maior de 2048 px já fica nítido no celular.</li></ul>
+<h2>Nitidez de saída: a etapa que quase todo mundo esquece</h2>
+<p>A nitidez que você aplica na edição (a nitidez de captura e a criativa) é pensada para a foto em tamanho original. Quando a foto é reduzida para 2048 px ou impressa em papel, ela perde parte da sensação de nitidez. A <strong>nitidez de saída</strong> compensa essa perda, e ela depende do destino:</p>
+<ul><li><strong>Tela:</strong> a redução de tamanho suaviza a imagem. Uma nitidez de saída leve a padrão devolve o "estalo".</li><li><strong>Papel brilhante:</strong> a tinta espalha pouco, então pede nitidez moderada.</li><li><strong>Papel fosco:</strong> a tinta espalha mais e a imagem fica mais macia. Pede nitidez mais forte.</li></ul>
+<p>Três cuidados:</p>
+<ol start="1"><li><strong>Avalie a nitidez de saída no tamanho final</strong>, não no zoom 100% do original. Abra o JPEG exportado e veja como ficou.</li><li><strong>Na tela, a nitidez exagerada aparece primeiro na pele</strong> (poros marcados) e nos contornos (halo claro em volta do cabelo contra o céu). Se aparecer, reduza.</li><li><strong>Na impressão, a foto na tela parece mais nítida do que deveria.</strong> É normal: o papel come parte da nitidez. Confie no teste impresso, não no monitor.</li></ol>
+<p>Se você mandar o arquivo para um laboratório que aplica nitidez própria, pergunte. Nitidez em dobro deixa contornos duros.</p>
+<h2>Nome, metadados e conferência</h2>
+<p>Uma exportação bem feita também cuida do que não é imagem:</p>
+<ul><li><strong>Nome dos arquivos:</strong> nome do casal mais número sequencial, por exemplo <code>ana-pedro-0342.jpg</code>. Facilita o pedido do álbum ("a 0342") e evita arquivos com o mesmo nome em pastas diferentes.</li><li><strong>Metadados:</strong> inclua seu nome e o copyright. Avalie se quer tirar a localização GPS, principalmente em ensaios feitos na casa do cliente.</li><li><strong>Ordem:</strong> se a galeria ordena por nome, numere já na ordem em que você quer que as fotos apareçam.</li><li><strong>Conferência:</strong> antes de publicar, abra 5 ou 6 arquivos exportados em outro programa e no celular. Confira cor, nitidez e se a quantidade de arquivos bate com a seleção.</li></ul>
+<h2>O padrão completo por destino</h2>
+<div class="tab"><table><thead><tr><th>Destino</th><th>Formato</th><th>Espaço de cor</th><th>Tamanho</th><th>Nitidez de saída</th></tr></thead><tbody><tr><td>Galeria do cliente (download)</td><td>JPEG, qualidade 90 a 100</td><td>sRGB</td><td>Original</td><td>Tela, padrão</td></tr><tr><td>Galeria (só visualização)</td><td>JPEG, qualidade 80 a 90</td><td>sRGB</td><td>Lado maior 2048 a 4000 px</td><td>Tela, padrão</td></tr><tr><td>Instagram</td><td>JPEG, qualidade 80 a 90</td><td>sRGB</td><td>1080 × 1350 (4:5)</td><td>Tela, leve</td></tr><tr><td>Álbum e impressão</td><td>JPEG qualidade 100 ou TIFF</td><td>O que o laboratório pedir (geralmente sRGB)</td><td>Original ou o tamanho da lâmina a 300 ppi</td><td>Papel, conforme o acabamento</td></tr><tr><td>Retoque no Photoshop</td><td>TIFF 16 bits</td><td>Adobe RGB ou ProPhoto RGB</td><td>Original</td><td>Nenhuma</td></tr><tr><td>Portfólio e site</td><td>JPEG, qualidade 80</td><td>sRGB</td><td>Lado maior 2048 a 2560 px</td><td>Tela, padrão</td></tr></tbody></table></div>
+<p>Transforme cada linha em uma predefinição de exportação no seu programa. A partir daí, exportar vira escolher a linha, não lembrar de configurações.</p>
+<h2>Os erros mais comuns</h2>
+<ul><li><strong>Entregar em Adobe RGB ou ProPhoto para o cliente.</strong> É a causa número um de "a foto ficou lavada no celular".</li><li><strong>Exportar sem perfil embutido.</strong> Sem perfil, cada programa interpreta como quiser.</li><li><strong>JPEG de 8 bits como arquivo de retoque.</strong> Use TIFF 16 bits quando a foto ainda vai ser trabalhada.</li><li><strong>Mudar o ppi achando que muda a qualidade.</strong> Só os pixels importam.</li><li><strong>Nitidez de saída igual para tela e papel fosco.</strong></li><li><strong>Mandar arquivo de 30 MB para o Instagram</strong> e deixar o aplicativo redimensionar.</li><li><strong>Não perguntar ao laboratório</strong> que espaço de cor, formato e tamanho ele quer.</li></ul>
+<div class="exe"><div class="exe-t">Exercício 1: Monte suas predefinições</div><p>Crie no seu programa de edição uma predefinição de exportação para cada linha da tabela "padrão completo por destino". Dê nomes claros, como "Cliente - original sRGB" e "Insta 4:5". Exporte uma mesma foto com cada uma e compare o tamanho dos arquivos e a nitidez no celular.</p></div>
+<div class="exe"><div class="exe-t">Exercício 2: O teste do celular</div><p>Exporte a mesma foto duas vezes: uma em sRGB e outra em Adobe RGB, as duas com perfil embutido. Mande as duas para o seu WhatsApp e abra em dois celulares diferentes, de preferência um Android. Observe a pele e o verde. Esse teste convence mais do que qualquer explicação.</p></div>
+<div class="exe"><div class="exe-t">Exercício 3: Prova de papel</div><p>Peça ao seu laboratório uma prova 20 × 30 cm da mesma foto com três níveis de nitidez de saída (baixa, padrão e alta), no papel que você mais usa no álbum. Escolha o nível que fica natural a um palmo de distância e grave na predefinição do álbum.</p></div>
+<h2>Resumo</h2>
+<ul><li><strong>sRGB com perfil embutido</strong> para tudo que vai para tela.</li><li><strong>TIFF 16 bits</strong> para fotos que ainda vão ser retocadas; ProPhoto só em 16 bits.</li><li><strong>Pixels, não ppi:</strong> 300 ppi no tamanho da impressão, e nunca aumentar a foto na exportação.</li><li><strong>Nitidez de saída</strong> diferente para tela, papel brilhante e papel fosco.</li><li><strong>Predefinições por destino</strong>, e conferência no celular antes de publicar.</li></ul>
+<p>No Obtura, a exportação sai em JPEG ou TIFF 16 bits, e o Enviar ao Lightroom leva as fotos para quem finaliza por lá. O que muda o seu tempo, porém, vem antes: a seleção com IA e o Meu Estilo, que aplica o seu jeito de editar no casamento inteiro, deixando para você só a conferência final. Teste grátis em obtura.com.br.</p>
+<div class="cta-box">
+<p><strong>Menos horas de seleção e edição, mais valor na sua hora.</strong><br>O Obtura seleciona com IA e edita no seu estilo.</p>
+<a class="cta" href="../../#baixar">Testar 14 dias grátis</a>
+<span class="cta-sub">Sem cartão de crédito · Mac e Windows</span>
+</div>
+<nav class="leia"><div class="exe-t">Leia também</div><ul><li><a href="../galeria-de-fotos-entrega/">Galeria e entrega: como apresentar o trabalho</a></li><li><a href="../cor-em-telas-diferentes/">&quot;No celular da noiva ficou diferente&quot;: cor em telas diferentes</a></li><li><a href="../portfolio-fotografia-como-montar/">Portfólio que vende: como escolher as fotos que trazem o cliente certo</a></li></ul><a class="volta" href="../">Ver todos os artigos do blog →</a></nav>
+</main>
+</body>
+</html>
