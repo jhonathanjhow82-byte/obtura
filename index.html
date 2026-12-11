@@ -387,17 +387,23 @@ footer a{color:var(--branco);font-weight:500}
 .fi-li li::before{content:"";position:absolute;left:1px;top:.5em;width:8px;height:8px;border-radius:50%;border:1.5px solid #F2EEF8}
 .fi-fig{flex:none;width:min(420px,86vw)}
 .fi-cmp{position:relative;width:100%;aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:#111;
-  border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 100px -30px rgba(0,0,0,.9);cursor:ew-resize;touch-action:pan-y;
-  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--p:58%}
+  border:1px solid rgba(255,255,255,.14);cursor:ew-resize;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .fi-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;color:transparent}
-.fi-d{position:absolute;inset:0;-webkit-clip-path:inset(0 0 0 var(--p));clip-path:inset(0 0 0 var(--p))}
-.fi-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#F2EEF8;box-shadow:0 0 14px rgba(0,0,0,.55);pointer-events:none}
-.fi-h span{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#F2EEF8;
-  box-shadow:0 6px 18px rgba(0,0,0,.55);display:grid;place-items:center}
+/* a linha anda só com transform (o compositor move as camadas; clip-path e left redesenhavam a foto a cada quadro e engasgavam) */
+.fi-d{position:absolute;inset:0;overflow:hidden;transform:translate3d(30%,0,0);will-change:transform}
+.fi-cmp .fi-d img{transform:translate3d(-30%,0,0);will-change:transform}
+.fi-h{position:absolute;inset:0;pointer-events:none;transform:translate3d(30%,0,0);will-change:transform}
+.fi-h::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#F2EEF8}
+.fi-h span{position:absolute;top:50%;left:0;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#F2EEF8;
+  box-shadow:0 4px 12px rgba(0,0,0,.45);display:grid;place-items:center}
 .fi-h svg{width:20px;height:20px;fill:none;stroke:#0A0A0D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fi-cmp .tag.r{left:auto;right:14px}
 .fi-cap{margin-top:12px;text-align:center;color:var(--cinza);font-size:13px;line-height:1.5}
 .fi-cmp:focus-visible{outline:2px solid #F2EEF8;outline-offset:3px}
+.ba-li{margin-top:20px}
+@media (min-width:861px){#ba .ba-txt{max-width:520px}}
+@media (max-width:860px){.ba-li{display:none}}
 
 /* ===== NOVIDADES ===== */
 .news{padding:110px 16px 20px}
@@ -470,22 +476,45 @@ footer a{color:var(--branco);font-weight:500}
   </div>
 </section>
 
-<!-- 2. ANTES / DEPOIS -->
+<!-- 2. ANTES / DEPOIS: Fundo infinito. 5 pares reais (ensaio de noiva, feitos pela versão 3720); cada pessoa vê
+     um só, sorteado na primeira visita e guardado (volta e vê o mesmo); ?fi=1..5 mostra um par certo sem guardar -->
 <section class="ba" id="ba">
   <div class="stick">
     <div class="ba-txt rv">
-      <div class="eyebrow g">Remover com IA</div>
-      <h2>Um clique<br>e <span class="g">sumiu.</span></h2>
-      <p id="baTxt">O videomaker no fundo da foto do noivo? Um clique e a IA apaga e refaz o fundo.</p>
+      <div class="eyebrow g">Novo · Fundo infinito</div>
+      <h2>Um clique e o<br>estúdio <span class="g">sumiu.</span></h2>
+      <p id="baTxt">Ar-condicionado, softbox, borda do chão: sai tudo e o fundo fica liso, com a noiva e a sombra intactas.</p>
+      <ul class="fi-li ba-li">
+        <li>Tripé e a borda do papel também saem.</li>
+        <li>Antes de aplicar, você vê o que vai sair e escolhe o que Fica e o que Sai.</li>
+        <li>Faça o ensaio inteiro de uma vez: cada foto sai igual à feita sozinha.</li>
+      </ul>
     </div>
     <div class="compare" id="compare">
-      <img id="exA" src="img/vm_antes.webp" alt="Antes: noivo no altar com um videomaker no fundo" loading="lazy" decoding="async">
-      <div class="win wm" id="wm"><img id="exM" src="img/vm_mascara.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="win wa" id="wa"><img id="exD" src="img/vm_depois.webp" alt="Depois: o videomaker foi removido pela IA" loading="lazy" decoding="async"></div>
-      <span class="tap"></span>
+      <img id="exA" alt="Antes: estúdio com o equipamento aparecendo" width="900" height="1350" loading="lazy" decoding="async">
+      <div class="win wa" id="wa"><img id="exD" alt="Depois: o Fundo infinito do Obtura deixou o fundo liso, com a noiva intacta" width="900" height="1350" loading="lazy" decoding="async"></div>
       <span class="tag a">ANTES</span><span class="tag d">DEPOIS</span><span class="tapmsg">Toque para ver antes e depois</span>
       <div class="lw"><div class="line"></div></div>
     </div>
+<script>
+(() => {
+  const FI = [
+    'Antes: noiva no estúdio com o ar-condicionado, o teto, a janela e a linha do chão aparecendo',
+    'Antes: noiva no estúdio com o ar-condicionado e um softbox aparecendo',
+    'Antes: noiva no estúdio com um softbox e a borda do chão aparecendo',
+    'Antes: noiva sentada no estúdio com um softbox aparecendo',
+    'Antes: noiva sentada no estúdio com um softbox aparecendo'];
+  const ok = v => v >= 1 && v <= FI.length;
+  let k = +new URLSearchParams(location.search).get('fi');
+  if (!ok(k)) {
+    try { k = +localStorage.getItem('obtura_fi'); if (!ok(k)) { k = 1 + Math.floor(Math.random() * FI.length); localStorage.setItem('obtura_fi', k); } }
+    catch (e) { k = 1 + Math.floor(Math.random() * FI.length); }
+  }
+  const A = document.getElementById('exA');
+  A.src = 'img/fi/' + k + '-antes.webp'; A.alt = FI[k - 1];
+  document.getElementById('exD').src = 'img/fi/' + k + '-depois.webp';
+})();
+</script>
   </div>
 </section>
 
@@ -524,49 +553,44 @@ footer a{color:var(--branco);font-weight:500}
   </div>
 </section>
 
-<!-- 3b. FUNDO INFINITO (antes/depois de verdade, feito pela versão 3720) -->
-<section class="fi" id="fundo-infinito">
+<!-- 3b. REMOVER COM IA: as fotos de casamento que ficavam no topo. Cada pessoa vê uma (sorteada e guardada;
+     ?rm=1..2 mostra uma certa). p = onde a linha para: logo depois do que saiu -->
+<section class="fi" id="remover">
   <div class="fi-in">
     <div class="fi-txt rv">
-      <div class="eyebrow">Novo · Fundo infinito</div>
-      <h2>Estúdio aparecendo?<br>Um clique e vira fundo infinito.</h2>
-      <p>Ar-condicionado, softbox, janela, a borda do chão: sai tudo, e o fundo fica liso, sem manchas. A pessoa e a sombra embaixo dela ficam como foram fotografadas.</p>
+      <div class="eyebrow">Remover com IA</div>
+      <h2>Apareceu onde<br>não devia?</h2>
+      <p id="rmTxt">O videomaker no fundo da foto do noivo? Um clique e a IA apaga e refaz o fundo.</p>
       <ul class="fi-li">
-        <li>Tripé e a borda do papel também saem.</li>
-        <li>Antes de aplicar, você vê o que vai sair e escolhe o que Fica e o que Sai.</li>
-        <li>Faça o ensaio inteiro de uma vez: cada foto sai igual à feita sozinha.</li>
+        <li>Clique no objeto ou pinte por cima: câmera, tripé, tomada, placa, gente no fundo.</li>
+        <li>A IA preenche com a textura da própria foto, sem borrão.</li>
       </ul>
     </div>
     <div class="fi-fig rv">
-    <div class="fi-cmp" id="fiCmp" role="slider" tabindex="0" aria-label="Antes e depois do Fundo infinito: arraste para comparar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58">
-      <img id="fiA" alt="Antes: estúdio com o equipamento aparecendo" width="900" height="1350" loading="lazy" decoding="async">
-      <div class="fi-d"><img id="fiD" alt="Depois: o Fundo infinito do Obtura deixou o fundo liso, com a noiva intacta" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="fi-cmp" id="fiCmp" role="slider" tabindex="0" aria-label="Antes e depois do Remover com IA: arraste para comparar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+      <img id="fiA" alt="Antes" width="660" height="990" loading="lazy" decoding="async">
+      <div class="fi-d"><img id="fiD" alt="Depois: o Remover com IA do Obtura apagou o que atrapalhava" width="660" height="990" loading="lazy" decoding="async"></div>
       <div class="fi-h"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
       <span class="tag a">ANTES</span><span class="tag a r">DEPOIS</span>
     </div>
-    <p class="fi-cap">Resultado real do Fundo infinito, sem outro retoque.<br>Arraste a linha para comparar.</p>
+    <p class="fi-cap">Resultado real do Remover com IA, sem outro retoque.<br>Arraste a linha para comparar.</p>
     </div>
 <script>
-/* Fundo infinito: 5 pares reais (ensaio de noiva, feitos pela versão 3720). Cada pessoa vê um só, sorteado na
-   primeira visita e guardado (volta e vê o mesmo); ?fi=1..5 mostra um par certo sem guardar. p = onde a linha
-   para: em cima do que saiu (ar-condicionado, softbox). */
 (() => {
-  const FI = [
-    {p: 58, a: 'Antes: noiva no estúdio com o ar-condicionado, o teto, a janela e a linha do chão aparecendo'},
-    {p: 62, a: 'Antes: noiva no estúdio com o ar-condicionado e um softbox aparecendo'},
-    {p: 50, a: 'Antes: noiva no estúdio com um softbox e a borda do chão aparecendo'},
-    {p: 88, a: 'Antes: noiva sentada no estúdio com um softbox aparecendo'},
-    {p: 86, a: 'Antes: noiva sentada no estúdio com um softbox aparecendo'}];
-  const ok = v => v >= 1 && v <= FI.length;
-  let k = +new URLSearchParams(location.search).get('fi');
+  const RM = [
+    {f: 'vm', p: 26, a: 'Antes: noivo no altar com um videomaker no fundo', t: 'O videomaker no fundo da foto do noivo? Um clique e a IA apaga e refaz o fundo.'},
+    {f: 'ac', p: 34, a: 'Antes: noiva no espelho com o ar-condicionado aparecendo', t: 'O ar-condicionado atrás da noiva? Um clique e a IA apaga e refaz a parede.'}];
+  const ok = v => v >= 1 && v <= RM.length;
+  let k = +new URLSearchParams(location.search).get('rm');
   if (!ok(k)) {
-    try { k = +localStorage.getItem('obtura_fi'); if (!ok(k)) { k = 1 + Math.floor(Math.random() * FI.length); localStorage.setItem('obtura_fi', k); } }
-    catch (e) { k = 1 + Math.floor(Math.random() * FI.length); }
+    try { k = +localStorage.getItem('obtura_rm'); if (!ok(k)) { k = 1 + Math.floor(Math.random() * RM.length); localStorage.setItem('obtura_rm', k); } }
+    catch (e) { k = 1 + Math.floor(Math.random() * RM.length); }
   }
-  const box = document.getElementById('fiCmp'), A = document.getElementById('fiA'), e = FI[k - 1];
-  A.src = 'img/fi/' + k + '-antes.webp'; A.alt = e.a;
-  document.getElementById('fiD').src = 'img/fi/' + k + '-depois.webp';
-  box.dataset.rest = e.p; box.style.setProperty('--p', e.p + '%'); box.setAttribute('aria-valuenow', e.p);
+  const e = RM[k - 1], box = document.getElementById('fiCmp'), A = document.getElementById('fiA');
+  A.src = 'img/' + e.f + '_antes.webp'; A.alt = e.a;
+  document.getElementById('fiD').src = 'img/' + e.f + '_depois.webp';
+  document.getElementById('rmTxt').textContent = e.t;
+  box.dataset.rest = e.p; box.setAttribute('aria-valuenow', e.p);
 })();
 </script>
   </div>
@@ -884,16 +908,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
 
   // tocar na foto alterna antes/depois (as pessoas tocavam e nada acontecia)
   cmp.addEventListener('click', () => { cmp.classList.add('done'); cmp.classList.toggle('go'); tag('antes_depois','toque'); step('antes_depois'); });
-  // exemplos reais que se alternam: o videomaker primeiro, depois o ar-condicionado
-  const EX = [
-    {a:'img/vm_antes.webp', m:'img/vm_mascara.webp', d:'img/vm_depois.webp', t:'O videomaker no fundo da foto do noivo? Um clique e a IA apaga e refaz o fundo.'},
-    {a:'img/ac_antes.webp', m:'img/ac_mascara.png', d:'img/ac_depois.webp', t:'O ar-condicionado atrás da noiva? Um clique e a IA apaga e refaz a parede.'}];
-  let exI = 0, exT = null, touched = false;
-  const showEx = k => { const e = EX[k]; cmp.classList.remove('go','done'); $('#exA').src = e.a; $('#exM').src = e.m; $('#exD').src = e.d; $('#baTxt').textContent = e.t;
-    setTimeout(() => { cmp.classList.add('go'); clearTimeout(cmp._t); cmp._t = setTimeout(() => cmp.classList.add('done'), 2400); }, 450); };
-  addEventListener('load', () => setTimeout(() => EX.forEach(e => [e.a, e.m, e.d].forEach(u => { const i = new Image(); i.src = u; })), 1500));
-  exT = setInterval(() => { if (!touched && cmp.classList.contains('done') && cmp.getBoundingClientRect().top < innerHeight) { exI = (exI + 1) % EX.length; showEx(exI); } }, 5500);
-  cmp.addEventListener('pointerdown', () => { touched = true; setTimeout(() => touched = false, 8000); });
+  // o par do Fundo infinito é escolhido no HTML (um por pessoa) e não troca sozinho
   heroWin.addEventListener('click', () => ba.scrollIntoView({behavior:'smooth'}));
 
   // medidas lidas só quando a tela muda de tamanho (ler layout a cada quadro trava o scroll)
@@ -969,16 +984,20 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   if (document.fonts) document.fonts.ready.then(() => { measure(); req(); });
   measure(); frame();
   // depois que a página abriu: baixa e decodifica as telas, para a troca não travar ao rolar
-  const warm = () => [...shots, ...cmp.querySelectorAll('img')].forEach(im => { im.loading = 'eager'; im.decode && im.decode().catch(()=>{}); });
+  const warm = () => [...shots, ...cmp.querySelectorAll('img'), ...document.querySelectorAll('#fiCmp img')].forEach(im => { im.loading = 'eager'; im.decode && im.decode().catch(()=>{}); });
   addEventListener('load', () => { try { requestIdleCallback(() => warm(), {timeout:1500}); } catch (_) { setTimeout(warm, 600); } });
 })();
 </script>
 <script>
-/* Fundo infinito: arrastar (ou setas do teclado) compara antes e depois; quando aparece, a linha passeia uma vez sozinha */
+/* Remover com IA: arrastar (ou setas do teclado) compara antes e depois; quando aparece, a linha passeia uma vez sozinha */
 (() => {
   const box = document.getElementById('fiCmp'); if (!box) return;
-  const REST = +box.dataset.rest || 58; let p = REST, drag = false, auto = 0, done = false;
-  const put = v => { p = Math.max(0, Math.min(100, v)); box.style.setProperty('--p', p + '%'); box.setAttribute('aria-valuenow', Math.round(p)); };
+  const REST = +box.dataset.rest || 30; let p = REST, drag = false, auto = 0, done = false;
+  const d = box.querySelector('.fi-d'), di = d.querySelector('img'), h = box.querySelector('.fi-h');
+  const put = v => { p = Math.max(0, Math.min(100, v)); const x = p.toFixed(2);
+    d.style.transform = h.style.transform = `translate3d(${x}%,0,0)`; di.style.transform = `translate3d(${-x}%,0,0)`;
+    box.setAttribute('aria-valuenow', Math.round(p)); };
+  put(REST);
   const at = e => { const r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
   const mine = () => { cancelAnimationFrame(auto); done = true; };
   // mouse: a linha vai para onde clicou. Dedo: só anda quando o dedo vai para o lado (subir e descer continua rolando a página)
