@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obtura App · Aplicativo de edição de fotos com IA para fotógrafos</title>
-<meta name="description" content="Obtura é o aplicativo de edição de fotos com IA para fotógrafos: escolhe as melhores fotos do casamento, remove objetos do fundo e revela RAW. Mac e Windows, 14 dias grátis.">
+<meta name="description" content="Obtura é o aplicativo de edição de fotos com IA para fotógrafos: escolhe as melhores fotos do casamento, faz fundo infinito em um clique, remove objetos do fundo e revela RAW. Mac e Windows, 14 dias grátis.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://obturaapp.com.br/">
 <link rel="alternate" hreflang="pt-BR" href="https://obturaapp.com.br/">
 <meta name="theme-color" content="#0A0A0C">
 <meta property="og:title" content="Obtura App · Aplicativo de edição de fotos com IA">
-<meta property="og:description" content="Escolhe as melhores fotos, remove distrações com IA, revela RAW e roda offline. Teste grátis no Mac ou Windows.">
+<meta property="og:description" content="Escolhe as melhores fotos, faz fundo infinito em um clique, remove distrações com IA e revela RAW. Teste grátis no Mac ou Windows.">
 <meta property="og:image" content="https://obturaapp.com.br/img/capa.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://obturaapp.com.br/img/capa.jpg">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Obtura">
 <meta name="twitter:title" content="Obtura App · Aplicativo de edição de fotos com IA para fotógrafos">
-<meta name="twitter:description" content="Escolhe as melhores fotos, remove distrações com IA, revela RAW e roda offline. Teste grátis no Mac ou Windows.">
+<meta name="twitter:description" content="Escolhe as melhores fotos, faz fundo infinito em um clique, remove distrações com IA e revela RAW. Teste grátis no Mac ou Windows.">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -54,7 +54,7 @@
    "alternateName": "Obtura App",
    "url": "https://obturaapp.com.br/",
    "image": "https://obturaapp.com.br/img/capa.jpg",
-   "description": "Aplicativo de edição de fotos com IA para fotógrafos de casamento: escolhe as melhores fotos, acha olhos fechados, fotos repetidas e desfocadas, remove distrações com IA e revela RAW, tudo no computador e sem internet.",
+   "description": "Aplicativo de edição de fotos com IA para fotógrafos de casamento: escolhe as melhores fotos, acha olhos fechados, fotos repetidas e desfocadas, faz fundo infinito em um clique, remove distrações com IA, endireita o horizonte e revela RAW, tudo no computador e sem internet.",
    "applicationCategory": "MultimediaApplication",
    "applicationSubCategory": "Editor de fotos",
    "operatingSystem": "macOS 11 ou mais novo (Apple M1 ou mais novo), Windows 10 e 11 (64 bits)",
@@ -66,6 +66,12 @@
     "Escolha automática das melhores fotos",
     "Detecção de olhos fechados, fotos repetidas e desfocadas",
     "Remover objetos e pessoas do fundo com IA",
+    "Fundo infinito em um clique para fotos de estúdio",
+    "Endireitar o horizonte com IA",
+    "Retoque de pele com IA",
+    "Edição automática no estilo do fotógrafo (Meu Estilo)",
+    "Enviar para o Lightroom Classic com a seleção e a edição",
+    "Captura vinculada no Mac",
     "Revelação de arquivos RAW",
     "Funciona offline"
    ],
@@ -359,6 +365,61 @@ footer a{color:var(--branco);font-weight:500}
 .lite .glow{opacity:.35}
 .lite .btn-main::after,.lite .scroll-hint::after{animation:none;display:none}
 .still .hero .window{transform:none}
+/* ===== FUNDO INFINITO: antes/depois arrastando (visual fechado: branco e cinza, sem degradê) ===== */
+.fi{position:relative;padding:130px 16px 60px}
+.fi-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(28px,6vw,90px)}
+.fi-txt{max-width:450px}
+.fi-txt .eyebrow,.news .eyebrow{color:var(--cinza)}
+.fi-txt h2{font-size:clamp(34px,4.8vw,58px);line-height:1.05;font-weight:700;letter-spacing:-.03em;margin-top:12px}
+.fi-txt p{color:var(--cinza);margin-top:14px;font-size:18px}
+.fi-li{list-style:none;margin-top:18px;display:grid;gap:10px}
+.fi-li li{position:relative;padding-left:22px;color:#D9D6E0;font-size:16px;line-height:1.45}
+.fi-li li::before{content:"";position:absolute;left:1px;top:.5em;width:8px;height:8px;border-radius:50%;border:1.5px solid #F2EEF8}
+.fi-fig{flex:none;width:min(420px,86vw)}
+.fi-cmp{position:relative;width:100%;aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:#111;
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 100px -30px rgba(0,0,0,.9);cursor:ew-resize;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--p:58%}
+.fi-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;color:transparent}
+.fi-d{position:absolute;inset:0;-webkit-clip-path:inset(0 0 0 var(--p));clip-path:inset(0 0 0 var(--p))}
+.fi-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#F2EEF8;box-shadow:0 0 14px rgba(0,0,0,.55);pointer-events:none}
+.fi-h span{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#F2EEF8;
+  box-shadow:0 6px 18px rgba(0,0,0,.55);display:grid;place-items:center}
+.fi-h svg{width:20px;height:20px;fill:none;stroke:#0A0A0D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fi-cmp .tag.r{left:auto;right:14px}
+.fi-cap{margin-top:12px;text-align:center;color:var(--cinza);font-size:13px;line-height:1.5}
+.fi-cmp:focus-visible{outline:2px solid #F2EEF8;outline-offset:3px}
+
+/* ===== NOVIDADES ===== */
+.news{padding:110px 16px 20px}
+.news-in{max-width:1140px;margin:0 auto;text-align:center}
+.news h2{font-size:clamp(32px,4.4vw,52px);line-height:1.06;font-weight:700;letter-spacing:-.03em;margin-top:12px}
+.news-sub{color:var(--cinza);margin:14px auto 0;max-width:560px;font-size:18px}
+.news-sub b{color:var(--branco);font-weight:600;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;text-align:left}
+.cards article{background:#121216;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 20px 22px}
+.cards svg{width:26px;height:26px;fill:none;stroke:#F2EEF8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cards h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:14px;letter-spacing:-.01em}
+.cards p{color:var(--cinza);font-size:14.5px;line-height:1.5;margin-top:6px}
+.cards .mac{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--cinza);border:1px solid rgba(255,255,255,.2);
+  border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+@media (max-width:1020px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .fi{padding:90px 16px 30px}
+  .fi-in{flex-direction:column;text-align:center;gap:26px}
+  .fi-txt h2{font-size:33px}
+  .fi-txt p{font-size:16px}
+  .fi-li{text-align:left;max-width:380px;margin-left:auto;margin-right:auto}
+  .fi-li li{font-size:15px}
+  .fi-fig{width:min(340px,82vw)}
+  .news{padding-top:80px}
+  .news-sub{font-size:16px}
+}
+@media (max-width:600px){
+  .cards{grid-template-columns:1fr;gap:10px;margin-top:30px}
+  .cards article{display:grid;grid-template-columns:26px 1fr;column-gap:14px;padding:16px 16px 17px}
+  .cards h3{margin-top:1px;font-size:16px}
+  .cards p{font-size:14px}
+}
 .hero-mail .opt input,.sheet-mail .opt input{width:18px;height:18px;padding:0;border:0;border-radius:3px;background:none;margin:1px 0 0;appearance:auto;-webkit-appearance:checkbox}
 </style>
 <!-- Meta Pixel, Google Ads e Microsoft Clarity: só carregam depois do ok no aviso de cookies (consent.js) -->
@@ -379,7 +440,7 @@ footer a{color:var(--branco);font-weight:500}
     <div class="hero-txt" id="heroTxt">
       <h1 class="eyebrow">Obtura · app de edição <span class="nw">de fotos com IA</span></h1>
       <p class="slogan">De fotógrafos,<br>para <span class="g">fotógrafos.</span></p>
-      <p class="sub">O editor que escolhe as melhores fotos, edita no seu estilo e apaga o que atrapalha. Menos noites editando.</p>
+      <p class="sub">O editor que escolhe as melhores fotos, edita no seu estilo, apaga o que atrapalha e faz fundo infinito em um clique. Menos noites editando.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#baixar">Testar 14 dias GRÁTIS</a>
       </div>
@@ -424,11 +485,11 @@ footer a{color:var(--branco);font-weight:500}
     <div class="steps" id="steps">
       <div class="rail"><b></b></div>
       <div class="step on"><div class="n">01 / 04</div><h3>Escolhe as <span class="g">melhores fotos.</span></h3>
-        <p>Acha olhos fechados sem querer, fotos repetidas e desfocadas. Ele separa, você decide. Nada sai sem o seu ok.</p></div>
+        <p>Acha olhos fechados, fotos repetidas e fora de foco, empilha as parecidas e marca os Destaques. Nada é apagado: você decide o que fica.</p></div>
       <div class="step"><div class="n">02 / 04</div><h3>Remove distrações <span class="g">com IA.</span></h3>
-        <p>Clique no objeto ou pinte por cima: câmera, tomada, placa, gente no fundo. A IA recorta e preenche.</p></div>
+        <p>Clique no objeto ou pinte por cima: câmera, tripé, tomada, placa, gente no fundo. A IA preenche com a textura da própria foto, sem borrão.</p></div>
       <div class="step"><div class="n">03 / 04</div><h3>Edita no seu <span class="g">estilo.</span></h3>
-        <p>A IA aprende a sua edição com trabalhos que você já entregou e edita o casamento inteiro, até o retoque de pele.</p></div>
+        <p>A IA aprende a sua edição com trabalhos que você já entregou, até pelo catálogo do Lightroom, e edita o casamento inteiro, com retoque de pele.</p></div>
       <div class="step"><div class="n">04 / 04</div><h3>Roda <span class="g">offline.</span></h3>
         <p>Tudo no seu computador. Suas fotos não sobem para nenhum servidor e você edita sem internet (ela só é usada para a conta e a assinatura).</p></div>
     </div>
@@ -436,7 +497,7 @@ footer a{color:var(--branco);font-weight:500}
       <div class="window">
         <div class="chrome"><i></i><i></i><i></i></div>
         <div class="shots" id="shots">
-          <img class="on" src="img/ui_dialog-900.webp" srcset="img/ui_dialog-900.webp 900w, img/ui_dialog-1600.webp 1600w, img/ui_dialog-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Obtura perguntando se deve selecionar as melhores fotos" decoding="async">
+          <img class="on" src="img/ui_selecao-900.webp" srcset="img/ui_selecao-900.webp 900w, img/ui_selecao-1600.webp 1600w, img/ui_selecao-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Obtura mostrando as melhores fotos: o que fica, o que sai e o que você decide" decoding="async">
           <img src="img/ui_remove-900.webp" srcset="img/ui_remove-900.webp 900w, img/ui_remove-1600.webp 1600w, img/ui_remove-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Ferramenta Remover com IA do Obtura" loading="lazy" decoding="async">
           <img src="img/ui_develop-900.webp" srcset="img/ui_develop-900.webp 900w, img/ui_develop-1600.webp 1600w, img/ui_develop-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Painel de revelação RAW do Obtura" loading="lazy" decoding="async">
           <img src="img/ui_library-900.webp" srcset="img/ui_library-900.webp 900w, img/ui_library-1600.webp 1600w, img/ui_library-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Biblioteca do Obtura" loading="lazy" decoding="async">
@@ -445,10 +506,77 @@ footer a{color:var(--branco);font-weight:500}
             <strong>Sem internet. Sem problema.</strong><span>Tudo roda no seu computador</span></div></div>
         </div>
       </div>
-      <div class="chip c0"><span class="dot"></span>Olhos fechados: 3</div>
+      <div class="chip c0"><span class="dot"></span>Olho fechado: 2</div>
       <div class="chip c1"><span class="dot"></span>Repetidas: 12</div>
-      <div class="chip c2"><span class="dot"></span>Desfocadas: 5</div>
+      <div class="chip c2"><span class="dot"></span>Nada é apagado</div>
       <div class="chip c3"><span class="dot"></span>Você revisa</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. FUNDO INFINITO (antes/depois de verdade, feito pela versão 3720) -->
+<section class="fi" id="fundo-infinito">
+  <div class="fi-in">
+    <div class="fi-txt rv">
+      <div class="eyebrow">Novo · Fundo infinito</div>
+      <h2>Estúdio aparecendo?<br>Um clique e vira fundo infinito.</h2>
+      <p>Ar-condicionado, softbox, janela, a borda do chão: sai tudo, e o fundo fica liso, sem manchas. A pessoa e a sombra embaixo dela ficam como foram fotografadas.</p>
+      <ul class="fi-li">
+        <li>Tripé e a borda do papel também saem.</li>
+        <li>Antes de aplicar, você vê o que vai sair e escolhe o que Fica e o que Sai.</li>
+        <li>Faça o ensaio inteiro de uma vez: cada foto sai igual à feita sozinha.</li>
+      </ul>
+    </div>
+    <div class="fi-fig rv">
+    <div class="fi-cmp" id="fiCmp" role="slider" tabindex="0" aria-label="Antes e depois do Fundo infinito: arraste para comparar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58">
+      <img id="fiA" alt="Antes: estúdio com o equipamento aparecendo" width="900" height="1350" loading="lazy" decoding="async">
+      <div class="fi-d"><img id="fiD" alt="Depois: o Fundo infinito do Obtura deixou o fundo liso, com a noiva intacta" width="900" height="1350" loading="lazy" decoding="async"></div>
+      <div class="fi-h"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+      <span class="tag a">ANTES</span><span class="tag a r">DEPOIS</span>
+    </div>
+    <p class="fi-cap">Resultado real do Fundo infinito, sem outro retoque.<br>Arraste a linha para comparar.</p>
+    </div>
+<script>
+/* Fundo infinito: 5 pares reais (ensaio de noiva, feitos pela versão 3720). Cada pessoa vê um só, sorteado na
+   primeira visita e guardado (volta e vê o mesmo); ?fi=1..5 mostra um par certo sem guardar. p = onde a linha
+   para: em cima do que saiu (ar-condicionado, softbox). */
+(() => {
+  const FI = [
+    {p: 58, a: 'Antes: noiva no estúdio com o ar-condicionado, o teto, a janela e a linha do chão aparecendo'},
+    {p: 62, a: 'Antes: noiva no estúdio com o ar-condicionado e um softbox aparecendo'},
+    {p: 50, a: 'Antes: noiva no estúdio com um softbox e a borda do chão aparecendo'},
+    {p: 88, a: 'Antes: noiva sentada no estúdio com um softbox aparecendo'},
+    {p: 86, a: 'Antes: noiva sentada no estúdio com um softbox aparecendo'}];
+  const ok = v => v >= 1 && v <= FI.length;
+  let k = +new URLSearchParams(location.search).get('fi');
+  if (!ok(k)) {
+    try { k = +localStorage.getItem('obtura_fi'); if (!ok(k)) { k = 1 + Math.floor(Math.random() * FI.length); localStorage.setItem('obtura_fi', k); } }
+    catch (e) { k = 1 + Math.floor(Math.random() * FI.length); }
+  }
+  const box = document.getElementById('fiCmp'), A = document.getElementById('fiA'), e = FI[k - 1];
+  A.src = 'img/fi/' + k + '-antes.webp'; A.alt = e.a;
+  document.getElementById('fiD').src = 'img/fi/' + k + '-depois.webp';
+  box.dataset.rest = e.p; box.style.setProperty('--p', e.p + '%'); box.setAttribute('aria-valuenow', e.p);
+})();
+</script>
+  </div>
+</section>
+
+<!-- 3c. NOVIDADES (o que chegou nas versões 3539, 3617 e 3720) -->
+<section class="news" id="novidades">
+  <div class="news-in">
+    <div class="eyebrow rv">Novidades de dezembro</div>
+    <h2 class="rv">O que chegou nas últimas versões</h2>
+    <p class="news-sub rv">Quem já usa recebe sozinho: abra o Obtura e clique em <b>Instalar agora</b>.</p>
+    <div class="cards">
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="13" rx="2"/><path d="M5 7.5V18a2 2 0 0 0 2 2h10.5"/><path d="M11.5 9.5l2 2 4-4"/></svg><div><h3>Seleção para conferir de relance</h3><p>“Ver todas” com as fotos parecidas empilhadas e os Destaques. Nada é apagado: o que sai fica só escondido e volta com um clique.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><div><h3>Direto para o Lightroom Classic</h3><p>Mande o trabalho da Biblioteca com estrelas, escolhidas e edições. Acerta o horário das câmeras e aguenta milhares de fotos.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.2l13.6-3.6 2.1 8-13.6 3.6z" opacity=".35"/><rect x="3" y="7" width="18" height="11" rx="1.5"/><path d="M3 13.5h18"/></svg><div><h3>Endireitar em um clique</h3><p>A IA acha o horizonte, deixa a foto reta e corta. O Desfazer fica do lado.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h3.2L8 6h6l1.8 2.5H19v9.5H3z"/><circle cx="11" cy="13" r="3.2"/><path d="M19 13h2v8"/></svg><div><h3>Captura vinculada <span class="mac">MAC</span></h3><p>Fotografe com a câmera no cabo: cada foto chega na hora no Obtura, já com a sua predefinição.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><div><h3>Retoque de pele natural</h3><p>Acha mais espinhas, mantém a luz quente do rosto e deixa as fotos de grupo intactas.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><h3>Meu Estilo aprende com o Lightroom</h3><p>Ensine com o catálogo do Lightroom, com o RAW e o JPEG que você entregou ou com JPEG de outro programa. Ele aprende até a temperatura que você usa.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 9h5M8 12h5"/></svg><div><h3>Ache pela lista do cliente</h3><p>O cliente mandou os números? Cole “0741, 0745, 0802-0805” na busca e as fotos aparecem.</p></div></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><div><h3>Suporte ao vivo no app</h3><p>Fale com a gente sem sair do Obtura e mande print ou foto. E agora dá para entrar com Google ou Apple.</p></div></article>
     </div>
   </div>
 </section>
@@ -729,7 +857,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   const chips=[...document.querySelectorAll('.chip')], offline=$('#offline');
   const ba=$('#ba'), cmp=$('#compare');
   // onde a câmera chega em cada tela: x, y (0..1) e zoom
-  const FOCUS = [[.5,.5,2.7],[.9,.4,2.5],[.9,.6,2.4],[.35,.3,1.6]];
+  const FOCUS = [[.28,.22,2.2],[.9,.4,2.5],[.9,.6,2.4],[.35,.3,1.6]];
 
   // aparelho fraco ou quem pediu menos movimento: efeitos mais leves
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -832,6 +960,41 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   // depois que a página abriu: baixa e decodifica as telas, para a troca não travar ao rolar
   const warm = () => [...shots, ...cmp.querySelectorAll('img')].forEach(im => { im.loading = 'eager'; im.decode && im.decode().catch(()=>{}); });
   addEventListener('load', () => { try { requestIdleCallback(() => warm(), {timeout:1500}); } catch (_) { setTimeout(warm, 600); } });
+})();
+</script>
+<script>
+/* Fundo infinito: arrastar (ou setas do teclado) compara antes e depois; quando aparece, a linha passeia uma vez sozinha */
+(() => {
+  const box = document.getElementById('fiCmp'); if (!box) return;
+  const REST = +box.dataset.rest || 58; let p = REST, drag = false, auto = 0, done = false;
+  const put = v => { p = Math.max(0, Math.min(100, v)); box.style.setProperty('--p', p + '%'); box.setAttribute('aria-valuenow', Math.round(p)); };
+  const at = e => { const r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  const mine = () => { cancelAnimationFrame(auto); done = true; };
+  // mouse: a linha vai para onde clicou. Dedo: só anda quando o dedo vai para o lado (subir e descer continua rolando a página)
+  let start = null;
+  const grab = e => { drag = true; mine(); try { box.setPointerCapture(e.pointerId); } catch (_) {} put(at(e)); };
+  box.addEventListener('pointerdown', e => { start = {x: e.clientX, y: e.clientY, mouse: e.pointerType === 'mouse'}; if (start.mouse) grab(e); });
+  box.addEventListener('pointermove', e => {
+    if (!start) return;
+    if (!drag) { const dx = Math.abs(e.clientX - start.x), dy = Math.abs(e.clientY - start.y); if (dx > 6 && dx > dy) grab(e); return; }
+    put(at(e));
+  });
+  box.addEventListener('pointerup', e => { if (start && !drag && Math.abs(e.clientX - start.x) < 6 && Math.abs(e.clientY - start.y) < 6) grab(e); start = null; drag = false; });
+  box.addEventListener('pointercancel', () => { start = null; drag = false; });
+  box.addEventListener('keydown', e => {
+    const k = {ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100}[e.key];
+    if (k !== undefined) { e.preventDefault(); mine(); put(p + k); }
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver((es, io) => es.forEach(e => {
+    if (!e.isIntersecting || done) return;
+    io.disconnect();
+    // a linha vai quase até a esquerda (tudo depois), quase até a direita (tudo antes) e volta ao ponto dela
+    const t0 = performance.now(), D = 3200, KF = [REST, 8, 92, REST];
+    const step = t => { if (done) return; const x = Math.min(1, (t - t0) / D) * 3, i = Math.min(2, Math.floor(x)), f = x - i, s = f * f * (3 - 2 * f);
+      put(KF[i] + (KF[i + 1] - KF[i]) * s); if (x < 3) auto = requestAnimationFrame(step); else put(REST); };
+    setTimeout(() => { if (!done) auto = requestAnimationFrame(step); }, 400);
+  }), {threshold: .6}).observe(box);
 })();
 </script>
 </body>
