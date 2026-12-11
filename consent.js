@@ -136,7 +136,16 @@
 
   window.obturaConsent = {
     estado: function () { return ler(); },
-    abrir: function () { var b = document.getElementById('ckbar'); if (b) b.remove(); banner(ler() || (MODO === 'barrinha' ? { medicao: true, anuncios: true } : null)); }
+    abrir: function () { var b = document.getElementById('ckbar'); if (b) b.remove(); banner(ler() || (MODO === 'barrinha' ? { medicao: true, anuncios: true } : null)); },
+    // o e-mail que a pessoa digitou vai ao Meta (o próprio pixel embaralha antes de mandar), para o Meta ligar o
+    // clique no anúncio à conta que ela cria no app depois (StartTrial pelo servidor, com o mesmo e-mail). Só com o
+    // pixel ligado pelo ok dos cookies (11/12/2026, campanha de teste otimizada por quem começa o teste)
+    casar: function (email) {
+      if (!carregou.anuncios || !window.fbq) return;
+      var em = String(email || '').trim().toLowerCase();
+      if (!em) return;
+      try { PIXELS.forEach(function (id) { window.fbq('init', id, { em: em }); }); } catch (e) {}
+    }
   };
   function iniciar() {
     var c = ler();

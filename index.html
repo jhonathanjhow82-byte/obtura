@@ -610,6 +610,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
       ok = r.ok && (await r.json()).sent === true;
     } catch(_) {}
     btn.disabled = false; btn.textContent = 'Mandar o link para meu e-mail';
+    try { window.obturaConsent && window.obturaConsent.casar && window.obturaConsent.casar(email); } catch(_) {}
     sent('email_digitado');
     if (ok) { toast('Pronto! Abra o e-mail no computador para baixar o Obtura.'); closeSheet(); }
     else location.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(`Obtura para ${NOMES[sheetOs]}`) + '&body=' + encodeURIComponent(linkText(sheetOs));
@@ -628,6 +629,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
       ok = r.ok && (await r.json()).sent === true;
     } catch(_) {}
     btn.disabled = false; btn.textContent = 'Me manda o link para o computador';
+    try { window.obturaConsent && window.obturaConsent.casar && window.obturaConsent.casar(email); } catch(_) {}
     sent('topo_email');
     if (ok) { toast('Pronto! Abra o e-mail no computador para baixar o Obtura.'); $('#heroEmail').value = ''; }
     else location.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Obtura para o computador') + '&body=' + encodeURIComponent(linkText('auto'));
