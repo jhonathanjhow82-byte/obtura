@@ -470,7 +470,7 @@ footer a{color:var(--branco);font-weight:500}
     </div>
     <div class="window" id="heroWin">
       <div class="chrome"><i></i><i></i><i></i></div>
-      <img src="img/ui_library-900.webp" srcset="img/ui_library-900.webp 900w, img/ui_library-1600.webp 1600w" sizes="(max-width:860px) 94vw, 1100px" alt="Biblioteca do Obtura com as fotos de um casamento organizadas por data" width="1600" height="931" fetchpriority="high">
+      <img src="img/ui_library-900.webp" srcset="img/ui_library-900.webp 900w, img/ui_library-1600.webp 1600w" sizes="(max-width:860px) 94vw, 1100px" alt="Biblioteca do Obtura com as fotos de um casamento e de um pré-casamento organizadas por data" width="1600" height="931" fetchpriority="high">
     </div>
     <div class="scroll-hint" id="hint">Role</div>
   </div>
@@ -537,8 +537,8 @@ footer a{color:var(--branco);font-weight:500}
         <div class="chrome"><i></i><i></i><i></i></div>
         <div class="shots" id="shots">
           <img class="on" src="img/ui_selecao-900.webp" srcset="img/ui_selecao-900.webp 900w, img/ui_selecao-1600.webp 1600w, img/ui_selecao-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Obtura mostrando as melhores fotos: o que fica, o que sai e o que você decide" decoding="async">
-          <img src="img/ui_remove-900.webp" srcset="img/ui_remove-900.webp 900w, img/ui_remove-1600.webp 1600w, img/ui_remove-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Ferramenta Remover com IA do Obtura" loading="lazy" decoding="async">
-          <img src="img/ui_develop-900.webp" srcset="img/ui_develop-900.webp 900w, img/ui_develop-1600.webp 1600w, img/ui_develop-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Painel de revelação RAW do Obtura" loading="lazy" decoding="async">
+          <img src="img/ui_remove-900.webp" srcset="img/ui_remove-900.webp 900w, img/ui_remove-1600.webp 1600w, img/ui_remove-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Remover com IA do Obtura achando o ar-condicionado no fundo da foto" loading="lazy" decoding="async">
+          <img src="img/ui_develop-900.webp" srcset="img/ui_develop-900.webp 900w, img/ui_develop-1600.webp 1600w, img/ui_develop-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Revelar do Obtura com o antes e depois de um RAW editado" loading="lazy" decoding="async">
           <img src="img/ui_library-900.webp" srcset="img/ui_library-900.webp 900w, img/ui_library-1600.webp 1600w, img/ui_library-2400.webp 2400w" sizes="(max-width:860px) 92vw, 60vw" alt="Biblioteca do Obtura" loading="lazy" decoding="async">
           <div class="offline" id="offline"><div>
             <svg viewBox="0 0 24 24" fill="none" stroke="url(#gr)" stroke-width="1.8" stroke-linecap="round"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#6E28DC"/><stop offset=".5" stop-color="#EB3C8C"/><stop offset="1" stop-color="#FFCD5A"/></linearGradient></defs><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.8M2 8.8a15 15 0 0 1 4.3-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></svg>
@@ -892,7 +892,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   const chips=[...document.querySelectorAll('.chip')], offline=$('#offline');
   const ba=$('#ba'), cmp=$('#compare');
   // onde a câmera chega em cada tela: x, y (0..1) e zoom
-  const FOCUS = [[.28,.22,2.2],[.9,.4,2.5],[.9,.6,2.4],[.35,.3,1.6]];
+  const FOCUS = [[.28,.22,2.2],[.7,.38,1.6],[.42,.47,1.35],[.35,.3,1.6]];
 
   // aparelho fraco ou quem pediu menos movimento: efeitos mais leves
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
