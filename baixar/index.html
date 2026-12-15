@@ -53,7 +53,7 @@ small a,p a{color:var(--branco)}
     </ol>
     <div id="winDireto" style="margin:26px auto 0;max-width:460px" hidden>
       <p style="margin:0 auto 12px">A Microsoft Store não abriu ou pediu para entrar na conta? Baixe direto, sem a Store:</p>
-      <a class="btn ghost" id="baixarDireto" href="https://github.com/jhonathanjhow82-byte/obtura/releases/latest/download/Obtura-teste-Windows.zip" download>Baixar direto para Windows</a>
+      <a class="btn ghost" id="baixarDireto" href="https://oqclsemdwzpsdyjbfxyh.supabase.co/functions/v1/baixar?os=windows" download>Baixar direto para Windows</a>
       <ol style="margin:16px auto 0">
         <li>Descompacte a pasta <b>Obtura</b> (por exemplo, em Documentos).</li>
         <li>Abra <b>Obtura.exe</b>. Se aparecer "O Windows protegeu o computador", clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</li>
@@ -73,10 +73,10 @@ small a,p a{color:var(--branco)}
 <script>
 (function(){
   const DOWNLOADS = {
-    mac: "https://github.com/jhonathanjhow82-byte/obtura/releases/latest/download/Obtura-teste-Mac.dmg",
+    mac: "https://oqclsemdwzpsdyjbfxyh.supabase.co/functions/v1/baixar?os=mac",
     windows: "https://apps.microsoft.com/detail/9P71FGQ9JVJ6",
     // para quem não consegue entrar na Microsoft Store: o mesmo app, em zip, que se atualiza sozinho
-    windows_direto: "https://github.com/jhonathanjhow82-byte/obtura/releases/latest/download/Obtura-teste-Windows.zip"
+    windows_direto: "https://oqclsemdwzpsdyjbfxyh.supabase.co/functions/v1/baixar?os=windows"
   };
   const q = new URLSearchParams(location.search);
   const f = window.funil || {send(){}, celular: false, os: 'outro'};
