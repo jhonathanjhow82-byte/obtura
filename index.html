@@ -318,7 +318,7 @@ footer a{color:var(--branco);font-weight:500}
 .sheet-acts .btn{width:100%;font-size:16px;padding:14px}
 .sheet-x{margin-top:12px;background:none;border:0;color:var(--cinza);font:inherit;font-size:15px;padding:8px 16px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:#1E1E24;border:1px solid rgba(255,255,255,.16);
-  padding:12px 18px;border-radius:14px;font-size:15px;transition:.35s;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+  padding:12px 18px;border-radius:14px;font-size:15px;transition:.35s;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* entrada ao abrir a página e degradê que corre nas palavras-chave */
@@ -718,7 +718,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   const ua = navigator.userAgent;
   if (!isMobile) (/Windows/.test(ua) ? $('#dlWin') : /Mac/.test(ua) ? $('#dlMac') : null)?.classList.add('me');
 
-  const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),3200); };
+  const toast = (msg, ms) => { const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),ms||3200); };
   // celular: tocar em Mac ou Windows abre a escolha e manda o link para o computador
   const sheet = $('#sheet'), NOMES = {mac:'Mac', windows:'Windows', auto:'o computador'};
   let sheetOs = 'mac', linkId = '', linkSent = false;
@@ -765,7 +765,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
     btn.disabled = false; btn.textContent = 'Mandar o link para meu e-mail';
     try { window.obturaConsent && window.obturaConsent.casar && window.obturaConsent.casar(email); } catch(_) {}
     sent('email_digitado');
-    if (ok) { toast('Pronto! Abra o e-mail no computador para baixar o Obtura.'); closeSheet(); }
+    if (ok) { toast('Pronto! Abra o e-mail no computador para baixar o Obtura. Não chegou em 1 minuto? Olhe o lixo eletrônico e a aba Promoções.', 9000); closeSheet(); }
     else location.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(`Obtura para ${NOMES[sheetOs]}`) + '&body=' + encodeURIComponent(linkText(sheetOs));
   });
   $('#shMail').addEventListener('click', () => sent('email'));
@@ -784,7 +784,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
     btn.disabled = false; btn.textContent = 'Me manda o link para o computador';
     try { window.obturaConsent && window.obturaConsent.casar && window.obturaConsent.casar(email); } catch(_) {}
     sent('topo_email');
-    if (ok) { toast('Pronto! Abra o e-mail no computador para baixar o Obtura.'); $('#heroEmail').value = ''; }
+    if (ok) { toast('Pronto! Abra o e-mail no computador para baixar o Obtura. Não chegou em 1 minuto? Olhe o lixo eletrônico e a aba Promoções.', 9000); $('#heroEmail').value = ''; }
     else location.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Obtura para o computador') + '&body=' + encodeURIComponent(linkText('auto'));
   });
   $('#shCopy').addEventListener('click', async () => {
