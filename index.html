@@ -320,6 +320,7 @@ footer a{color:var(--branco);font-weight:500}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:#1E1E24;border:1px solid rgba(255,255,255,.16);
   padding:12px 18px;border-radius:14px;font-size:15px;transition:.35s;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+body:has(#ckbar) .toast{bottom:calc(52px + env(safe-area-inset-bottom))}
 
 /* entrada ao abrir a página e degradê que corre nas palavras-chave */
 .hero-txt>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
