@@ -48,6 +48,8 @@ class Folha {
     this.fim = () => { c.font = letra; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = andou ? (this.brilho(q) > 125 ? TINTA : CREME) : cor; ls.forEach((l, i) => c.fillText(l, x, y0 + lh * (i + .78))); };
     return y0 + h;
   }
+  /** A altura que o título vai ocupar, antes de ele ser posto (para o resto do desenho se ajeitar em volta). */
+  mede(a) { return this.titulo({ ...a, y: 0, baixo: false }) - (this.o.ty || 0); }
   /** Quanto de luz há atrás de uma área (0 a 255). */
   brilho({ x, y, w, h }) {
     const z = this.o.escala, W = this.c.canvas.width, H = this.c.canvas.height, a = Math.max(0, Math.min(W - 2, Math.round(x * z))), b = Math.max(0, Math.min(H - 2, Math.round(y * z)));
@@ -115,6 +117,56 @@ const MODELOS = {
     // (com a foto da pessoa o texto desce: em cima costuma estar o rosto)
     if (o.propria) { k.sombra([[0, 'rgba(35,26,18,.2)'], [.4, 'rgba(35,26,18,0)'], [.74, 'rgba(35,26,18,.88)'], [1, 'rgba(35,26,18,.95)']]); k.logo(20); k.titulo({ y: k.H - (o.cupom ? 80 : 28), baixo: true, max: k.H * .34, tam: 27, cor: CREME }); k.retrato(ARTE_L / 2, k.topo - 36, 54); return k.cupom(false, 20); }
     k.sombra([[0, 'rgba(35,26,18,.84)'], [.62, 'rgba(35,26,18,.12)'], [1, 'rgba(35,26,18,.6)']]); k.logo(20); k.titulo({ y: 54, max: k.H * .34, tam: 27, cor: CREME }); k.retrato(ARTE_L / 2, k.H - (o.cupom ? 100 : 50), 54); k.cupom(false, 20); } },
+  // (Daqui para baixo, 02/01/2027. O título é medido antes e a foto fica com o espaço que sobra: frase curta, foto maior.)
+  polaroid: { tipo: 'story', texto: 'Editar não toma mais a minha noite', fundo: '#C9C5BE', n: 1, ex: ['casal'], p: [{ px: 50, py: 12 }], f(k, o) {
+    const { s, e, m, r, ini, fim } = regua(k, o), L = s ? 222 : 206, b = s ? 11 : 9, x = (ARTE_L - L) / 2, t = { max: s ? 100 : 54, tam: s ? 27 : 21, larg: L - 26, cor: TINTA }, hT = k.mede(t), pe = hT + (s ? 32 : 22) + (r && r / 2 - 2), w = L - 2 * b, h = Math.min(fim - ini - b - pe, w * 1.3), y = ini + (fim - ini - b - h - pe) / 2;
+    k.fundo(o.fundo); k.logo(m); k.caixaR(x, y, L, b + h + pe, 3, '#FFFDF8', ['#D8CDB9', .8]); k.foto(o.img.fotos[0], x + b, y + b, w, h, pedaco(o, 0, w, h, null, { ve: h - r / 2 })); k.retrato(ARTE_L / 2, y + b + h, r, '#FFFDF8');
+    k.titulo({ ...t, y: y + b + h + (r && r / 2 - 2) + (s ? 16 : 11) }); k.cupom(e, m); } },
+  circulo: { tipo: 'story', texto: 'Mais tempo com a câmera na mão', fundo: '#E9DFCF', n: 1, ex: ['fotografo'], p: [{ px: 50, py: 18 }], f(k, o) {
+    const { s, e, m, r, cor, fio, ini, fim } = regua(k, o), v = (s ? 26 : 14) + r / 2, t = { max: s ? 104 : 54, tam: s ? 31 : 24, cor }, hT = k.mede(t), D = Math.min(224, fim - ini - hT - v - 5), y = ini + 5 + (fim - ini - 5 - D - v - hT) / 2, c = k.c;
+    k.fundo(o.fundo); k.logo(m); k.dentro(q => q.arc(ARTE_L / 2, y + D / 2, D / 2, 0, 7), () => k.foto(o.img.fotos[0], (ARTE_L - D) / 2, y, D, D, pedaco(o, 0, D, D, null, { ve: D - r / 2 })));
+    c.beginPath(); c.arc(ARTE_L / 2, y + D / 2, D / 2 + 6, 0, 7); c.strokeStyle = fio; c.lineWidth = .8; c.stroke(); k.retrato(ARTE_L / 2, y + D + 3, r, o.fundo); k.titulo({ ...t, y: y + D + v }); k.cupom(e, m); } },
+  ficha: { tipo: 'story', texto: 'Quer testar o que eu uso?', fundo: '#FFFFFF', n: 1, ex: ['terno'], p: [{ px: 50, py: 0 }], f(k, o) {
+    const { s, e, r, cor } = regua(k, o), x = s ? 16 : 14, v = s ? 18 : 12, pr = r && r / 2 - 4, l = o.logo ? 24 + (s ? 10 : 6) : 0, t = { max: s ? 100 : 50, tam: s ? 29 : 22, larg: 206, cor }, hT = k.mede(t), h = v + pr + l + hT + (o.cupom ? (s ? 16 : 10) + 45 : 0) + (s ? v : v + 1), y = k.H - x - h;
+    k.foto(o.img.fotos[0], 0, 0, ARTE_L, k.H, pedaco(o, 0, ARTE_L, k.H, null, { ve: y - r / 2 })); k.caixaR(x, y, ARTE_L - 2 * x, h, 26, o.fundo); k.retrato(ARTE_L / 2, y, r, o.fundo); k.logo(y + v + pr); k.titulo({ ...t, y: y + v + pr + l }); k.cupom(e, x + v); } },
+  fila: { tipo: 'story', texto: 'Dez fotos iguais. Qual fica?', fundo: '#1F1C19', n: 3, ex: ['bai3', 'bai1', 'bai5'], p: [{ px: 50, py: 40 }, { px: 30, py: 22, zoom: 1.6 }, { px: 96, py: 18, zoom: 1.6 }], f(k, o) {
+    const { s, e, m, r, cor, ini, fim } = regua(k, o), v = s ? 24 : 14, t = { max: s ? 104 : 54, tam: s ? 31 : 24, cor }, hT = k.mede(t), w = s ? 158 : 126, h = Math.min(fim - r / 2 - ini - hT - v, w * 1.55), y0 = ini + (fim - r / 2 - ini - hT - v - h) / 2, y = y0 + hT + v;
+    k.fundo(o.fundo); k.logo(m); k.titulo({ ...t, y: y0 });
+    for (const [i, x, H] of [[1, (ARTE_L - w) / 2 - w - 10, h * .84], [2, (ARTE_L + w) / 2 + 10, h * .84], [0, (ARTE_L - w) / 2, h]]) { const Y = y + (h - H) / 2; k.dentro(q => q.roundRect(x, Y, w, H, 14), () => k.foto(o.img.fotos[i], x, Y, w, H, pedaco(o, i, w, H, this.p[i], i ? { mx: i === 1 ? .84 : .16, z: 1.5 } : { ve: h - r / 2 }))); }
+    k.retrato(ARTE_L / 2, y + h, r, o.fundo); k.cupom(e, m); } },
+  entre: { tipo: 'story', texto: 'Do primeiro ao último clique', fundo: '#F3EDE2', n: 2, ex: ['fotografa', 'sunset'], p: [{ px: 62, py: 25 }, { px: 50, py: 32 }], f(k, o) {
+    const { s, e, r, cor } = regua(k, o), v = s ? 22 : 12, l = o.logo ? 24 + (s ? 12 : 6) : 0, t = { max: s ? 104 : 50, tam: s ? 31 : 23, cor }, hT = k.mede(t), pr = r && r * .8 - 6, meio = v + pr + l + hT + (o.cupom ? (s ? 18 : 10) + 45 : 0) + v, h = (k.H - meio) / 2, w = !s && o.img.fotos.some((q, i) => q && o.fotos?.[i] && q.naturalHeight > q.naturalWidth) ? 190 : ARTE_L, x = (ARTE_L - w) / 2;
+    // (no feed as faixas são baixas: com foto em pé da pessoa elas ficam mais estreitas, para o rosto caber)
+    k.fundo(o.fundo); k.foto(o.img.fotos[0], x, 0, w, h, pedaco(o, 0, w, h, null, { ve: h - r * .2 })); k.foto(o.img.fotos[1], x, k.H - h, w, h, pedaco(o, 1, w, h, this.p[1])); k.retrato(ARTE_L / 2, h + r * .3, r, o.fundo);
+    k.logo(h + v + pr); k.titulo({ ...t, y: h + v + pr + l }); k.cupom(e, h + v); } },
+  letras: { tipo: 'story', texto: 'Menos noite editando', fundo: '#5B4A37', n: 0, f(k, o) {
+    const { s, e, m, cor, fio, ini, fim } = regua(k, o), d = o.retrato && o.img.retrato ? (s ? 84 : 54) : 0, v = s ? 20 : 12, pr = d && d + v, t = { max: fim - ini - pr - 2 * v - (s ? 30 : 20), tam: s ? 52 : 38, larg: 230, cor }, hT = k.mede(t), y = ini + (fim - ini - pr - hT - 2 * v - 10) / 2;
+    k.fundo(o.fundo); k.logo(m); k.retrato(ARTE_L / 2, y + d / 2, d, cor); k.titulo({ ...t, y: y + pr }); k.c.fillStyle = fio; k.c.fillRect(ARTE_L / 2 - 14, y + pr + hT + v - .4, 28, .8); k.frase(o.nome, y + pr + hT + 2 * v + 9, 13, cor); k.cupom(e, m); } },
+  tira: { tipo: 'story', texto: 'Você ainda separa foto na mão?', fundo: '#5B4A37', n: 3, ex: ['hands', 'gestante', 'bouquet'], p: [{ px: 36, py: 60, zoom: 1.2 }, { px: 42, py: 5, zoom: 1.5 }, { px: 78, py: 45, zoom: 1.25 }], f(k, o) {
+    const { s, e, m, r, cor, fim } = regua(k, o), v = s ? 18 : 11, l = o.logo ? 24 + (s ? 12 : 7) : 0, t = { max: s ? 104 : 54, tam: s ? 29 : 23, cor }, hT = k.mede(t), pr = r && r * .8 - 6, b = fim - hT - l - v - pr; k.fundo(o.fundo);
+    // (em pé, saindo do alto, no story; no feed não cabe em pé: deitada)
+    const g = s ? 9 : 8, y = s ? 0 : 16, w = s ? 124 : 71, h = s ? (b - 4 * g) / 3 : b - y - 2 * g, L = s ? w + 2 * g : 3 * w + 4 * g, x = (ARTE_L - L) / 2;
+    k.caixaR(x, s ? -4 : y, L, s ? b + 4 : b - y, 2, '#FFFDF8', e ? ['#D8CDB9', .8] : null);
+    for (let i = 0; i < 3; i++) { const X = x + g + (s ? 0 : i * (w + g)), Y = y + g + (s ? i * (h + g) : 0); k.foto(o.img.fotos[i], X, Y, w, h, pedaco(o, i, w, h, this.p[i])); }
+    k.retrato(ARTE_L / 2, b + r * .3, r, o.fundo); k.logo(b + v + pr); k.titulo({ ...t, y: b + v + pr + l }); k.cupom(e, m); } },
+  uso: { tipo: 'story', texto: 'Olha ele separando sozinho', fundo: '#E9DFCF', n: 1, ex: ['fotografo2'], p: [{ px: 50, py: 29 }], f(k, o) {
+    const { s, e, m, r, cor, fim } = regua(k, o), i = o.img.grade, v = s ? 20 : 12, l = o.logo ? 24 + (s ? 12 : 7) : 0, pr = r && r / 2 - 10, t = { max: s ? 104 : 50, tam: s ? 27.5 : 22, larg: s ? 236 : 210, cor }, hT = k.mede(t), b = fim - hT - l - v - pr, L = s ? 200 : 126, h = i ? L * i.naturalHeight / i.naturalWidth : L * .62, y = b - h - 3, H = y + h * .56, x = (ARTE_L - L) / 2;
+    k.fundo(o.fundo); k.foto(o.img.fotos[0], 0, 0, ARTE_L, H, pedaco(o, 0, ARTE_L, H, null, { ve: y })); k.caixaR(x - 3, y - 3, L + 6, h + 6, 8, '#1B1917', ['#3A352E', .8]); if (i) k.dentro(c => c.roundRect(x, y, L, h, 5), () => k.c.drawImage(i, x, y, L, h));
+    k.retrato(ARTE_L / 2, b - 8, r, o.fundo); k.logo(b + v + pr); k.titulo({ ...t, y: b + v + pr + l }); k.cupom(e, m); } },
+  mosaico: { tipo: 'feed', texto: 'O meu estilo, em todas as fotos', fundo: '#F3EDE2', n: 4, ex: ['gestante', 'parede2', 'bai5', 'terno'], p: [{ px: 42, py: 5, zoom: 1.6 }, { px: 42, py: 75, zoom: 1.5 }, { px: 50, py: 8 }, { px: 50, py: 6, zoom: 1.7 }], f(k, o) {
+    const { s, e, m, r, cor, fim } = regua(k, o), v = s ? 22 : 14, pr = r && r / 2 - 2, t = { max: s ? 104 : 54, tam: s ? 29.5 : 24, cor }, hT = k.mede(t), b = fim - hT - v - pr, w = 133.5, h = (b - 3) / 2; k.fundo(o.fundo);
+    for (let i = 0; i < 4; i++) k.foto(o.img.fotos[i], (i % 2) * 136.5, i > 1 ? h + 3 : 0, w, h, pedaco(o, i, w, h, this.p[i]));
+    if (o.logo) { const c = k.c; c.beginPath(); c.arc(ARTE_L / 2, b / 2, 23, 0, 7); c.fillStyle = o.fundo; c.fill(); k.logo(b / 2 - 10.4, 26); } k.retrato(ARTE_L / 2, b, r, o.fundo); k.titulo({ ...t, y: b + v + pr }); k.cupom(e, m); } },
+  cinema: { tipo: 'feed', texto: 'O programa que eu uso todo dia', fundo: '#23201C', n: 1, ex: ['fotografa'], p: [{ px: 60, py: 28 }], f(k, o) {
+    const { s, e, m, r, cor, ini } = regua(k, o), v = s ? 24 : 12, t = { max: s ? 110 : 54, tam: s ? 33 : 25, cor }, hT = k.mede(t), y = Math.max(ini + hT + v, s ? 150 : 0), pe = (o.cupom ? 45 : 14) + 2 * (s ? 34 : 16) + r / 2, h = Math.min(k.H - pe - y, s ? 226 : 160);
+    k.fundo(o.fundo); k.logo(m); k.titulo({ ...t, y: ini + (y - v - ini - hT) / 2 }); k.foto(o.img.fotos[0], 0, y, ARTE_L, h, pedaco(o, 0, ARTE_L, h, null, { ve: h - r / 2 })); k.retrato(ARTE_L / 2, y + h, r, o.fundo);
+    const livre = k.H - y - h - r / 2; if (o.cupom) k.cupom(e, (livre - 45) / 2); else k.frase(o.nome, y + h + r / 2 + livre / 2 + 4.5, 13, cor); } },
+  quadro: { tipo: 'feed', texto: 'Entreguei antes do prazo', fundo: '#FFFFFF', n: 1, ex: ['parede2'], p: [{ px: 41, py: 60, zoom: 1.25 }], f(k, o) {
+    const { s, e, m, r, cor, fio, ini, fim } = regua(k, o), d = s ? 12 : 9, v = s ? 22 : 15, pr = r && r / 2, t = { max: s ? 84 : 46, tam: s ? 29 : 22, larg: 210, cor }, hT = k.mede(t), I = ini + (s ? 12 : 8), F = fim - (s ? 10 : 5), w = s ? 190 : 196, h = F - I - hT - v - pr, x = (ARTE_L - w) / 2;
+    k.fundo(o.fundo); k.caixaR(d, d, ARTE_L - 2 * d, k.H - 2 * d, 0, null, [fio, 1]); k.logo(m + (s ? 6 : 3)); k.caixaR(x - 5, I - 5, w + 10, h + 10, 0, null, [fio, 1]); k.foto(o.img.fotos[0], x, I, w, h, pedaco(o, 0, w, h, null, { ve: h - r / 2 })); k.retrato(ARTE_L / 2, I + h + 3, r, o.fundo); k.titulo({ ...t, y: I + h + v + pr }); k.cupom(e, m + (s ? 8 : 5)); } },
+  capsulas: { tipo: 'feed', texto: 'Seleção e edição no mesmo lugar', fundo: '#C9C5BE', n: 3, ex: ['gestante', 'terno', 'bai4'], p: [{ px: 45, py: 10, zoom: 1.3 }, { px: 50, py: 10, zoom: 1.3 }, { px: 50, py: 50, zoom: 1.35 }], f(k, o) {
+    const { s, e, m, r, cor, ini, fim } = regua(k, o), v = s ? 24 : 14, t = { max: s ? 104 : 54, tam: s ? 31 : 24, cor }, hT = k.mede(t), w = s ? 70 : 66, g = s ? 12 : 14, x = (ARTE_L - 3 * w - 2 * g) / 2, h = Math.min(fim - r / 2 - ini - hT - v, w * 3.6), y = ini + (fim - r / 2 - ini - hT - v - h) / 2;
+    k.fundo(o.fundo); k.logo(m); k.titulo({ ...t, y }); for (let i = 0; i < 3; i++) { const X = x + i * (w + g), Y = y + hT + v; k.dentro(q => q.roundRect(X, Y, w, h, w / 2), () => k.foto(o.img.fotos[i], X, Y, w, h, pedaco(o, i, w, h, this.p[i], { ve: h * .8 }))); } k.retrato(ARTE_L / 2, y + hT + v + h, r, o.fundo); k.cupom(e, m); } },
 };
 const soMeu = o => ({ fx: o.pos.fx, fy: o.pos.fy, zoom: o.pos.zoom });
 function lado(k, o, pe) {
@@ -123,18 +175,33 @@ function lado(k, o, pe) {
   c.fillStyle = o.fundo; c.fillRect(134, 0, 2, h); k.etiqueta('Antes', 67, h - 37, false); k.etiqueta('Depois', 203, h - 37, true);
   if (o.texto) k.titulo({ y: h + 14, max: pe - (o.cupom ? 78 : 28), tam: 25, cor: e ? TINTA : CREME }); k.cupom(e, o.texto ? 15 : 23);
 }
+/** As medidas que os modelos de baixo dividem. ini e fim: o espaço livre entre a logo e o cupom (sem eles, o desenho cresce);
+ * r: o tamanho do retrato, ou 0; fio: a cor do traço fino. */
+function regua(k, o) {
+  const s = k.H > 400, e = claro(o.fundo), m = s ? 24 : 16;
+  return { s, e, m, cor: e ? TINTA : CREME, fio: e ? 'rgba(35,32,28,.5)' : 'rgba(247,242,233,.55)', r: o.retrato && o.img.retrato ? (s ? 52 : 40) : 0, ini: o.logo ? (s ? 62 : 49) : s ? 34 : 22, fim: k.H - (o.cupom ? m + 45 + (s ? 20 : 12) : s ? 34 : 22) };
+}
+/** O pedaço da foto `i` numa janela w x h. Foto de exemplo: o que está em `p`. Foto da pessoa: o rosto (quase sempre no terço de
+ * cima) fica no meio da parte que se vê, mesmo quando a janela é baixinha. `ve`: a altura que se vê, quando algo cobre o pé da
+ * janela; `mx`: onde fica o meio da foto (0 a 1), quando a página corta a janela; `z`: zoom. O dedo só mexe na primeira foto. */
+function pedaco(o, i, w, h, p, { ve = h, mx = .5, z = 1 } = {}) {
+  const img = o.img.fotos[i], dedo = i ? { zoom: z } : soMeu(o); if (!img || !o.fotos?.[i]) return !i ? o.pos : (!o.ex && p) || {};
+  const iw = img.naturalWidth, ih = img.naturalHeight, c = Math.max(w / iw, h / ih) * (dedo.zoom || 1), em = (t, j, a) => t * c - j > 1 ? Math.max(0, Math.min(1, a / (t * c - j))) * 100 : 50;
+  return { px: em(iw, w, iw * c * .5 - w * mx), py: em(ih, h, ih * c * (ih > iw ? .24 : .36) - ve * .46), ...dedo };
+}
 
-/** Desenha um modelo num canvas. `meu`: o que a pessoa escolheu (texto, fotos, cor…); `quem`: nome, cupom, link, retrato. */
+/** Desenha um modelo num canvas. `meu`: o que a pessoa escolheu (texto, fotos, cor…; `ex` e `p` trocam as fotos de exemplo e o
+ * pedaço delas, para o mesmo desenho aparecer com outra cara); `quem`: nome, cupom, link, retrato. */
 async function desenhar(canvas, id, meu, quem, largura = 1080) {
   const m = MODELOS[id], tipo = meu.tipo || m.tipo, H = ALTURA[tipo], z = largura / ARTE_L;
-  const srcs = [...Array(m.n)].map((_, i) => m.par ? (i === 0 ? meu.fotos?.[0] || exemplo(m.ex[0]) : meu.fotos?.[1] || '') : meu.fotos?.[i] || exemplo(m.ex[i]));
+  const ex = meu.ex || m.ex, srcs = [...Array(m.n)].map((_, i) => m.par ? (i === 0 ? meu.fotos?.[0] || exemplo(ex[0]) : meu.fotos?.[1] || '') : meu.fotos?.[i] || exemplo(ex[i % ex.length]));
   const [fotos, logo, grade, revelar, papel, retrato] = await Promise.all([Promise.all(srcs.map(imagem)), imagem('logo.png'), imagem(exemplo('app-grade')), imagem(exemplo('app-rev22')), imagem(exemplo('papel')), imagem(quem.retrato)]);
   await Promise.all(['400 20px Alice', '500 20px Raleway', '600 20px Raleway', '500 20px Inter', '600 20px Inter', '700 20px Inter'].map(f => document.fonts.load(f, 'Aãç').catch(() => 0)));
   canvas.width = Math.round(largura); canvas.height = Math.round(H * z);
   const ctx = canvas.getContext('2d'); ctx.setTransform(z, 0, 0, z, 0, 0); ctx.imageSmoothingQuality = 'high';
   const propria = !!meu.fotos?.[0], nome = quem.nome;
   const o = { fonte: 'Alice', tam: 1, tx: 0, ty: 0, cupom: true, logo: true, retrato: false, ...meu, texto: meu.texto ?? m.texto, fundo: meu.fundo || m.fundo, nome, iniciais: quem.iniciais, codigo: quem.codigo, link: quem.link, escala: z, propria,
-    pos: { ...(propria ? { px: 50, py: 14 } : m.p?.[0]), fx: meu.fx || 0, fy: meu.fy || 0, zoom: (propria ? 1 : m.p?.[0]?.zoom || 1) * (meu.zoom || 1) }, img: { fotos, logo, grade, revelar, papel, retrato } };
+    pos: { ...(propria ? { px: 50, py: 14 } : meu.p || m.p?.[0]), fx: meu.fx || 0, fy: meu.fy || 0, zoom: (propria ? 1 : (meu.p || m.p?.[0])?.zoom || 1) * (meu.zoom || 1) }, img: { fotos, logo, grade, revelar, papel, retrato } };
   const k = new Folha(ctx, H, o); m.f(k, o); k.fim?.(); canvas.caixas = k.caixas; return canvas;
 }
 /** O que falta para baixar: o "antes" tem que ser a foto de antes de verdade. */
