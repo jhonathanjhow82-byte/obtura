@@ -249,3 +249,8 @@ input[type=range]{touch-action:pan-y}
 .corpo>.regras .regra.card{padding:16px 28px}.corpo .regra p{margin-bottom:7px;line-height:1.42;max-width:56ch}.corpo .regra p:last-child{margin-bottom:0}.regra h2{margin-bottom:8px}
 }
 @media(min-width:1100px) and (max-height:639px){.corpo{--v:10px;padding:10px 0 14px}.corpo .cab h1{font-size:28px}.tres>.card .graf{--m:60px}.gal{--x:286px}}
+
+/* As regras da primeira entrada: no computador, seis quadros grandes em duas colunas; no celular, uma coluna com letra confortável. */
+.termos .regra p{text-wrap:balance}
+@media(min-width:821px){.termos{max-width:1208px}.termos h1{font-size:48px;line-height:1.15}.termos .cab p{font-size:19px}.termos .regras{grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}.termos .regra.card{padding:40px 44px 42px}.termos .regra h2{font-size:23px;margin-bottom:20px}.termos .regra p{font-size:18.5px;line-height:1.55}.termos .regra p+p{margin-top:15px}.termos>.mut{font-size:18px;margin:44px 0 20px}.termos>.btn{max-width:380px;height:60px;font-size:19px}}
+@media(max-width:820px){.termos .regra.card{background:none;border:0;box-shadow:none;border-radius:0;padding:0}.termos .regra h2{font-size:20px;margin-bottom:14px}.termos .regra p{font-size:17px;line-height:1.5}.termos .regra p+p{margin-top:13px}.termos>.btn{height:56px;font-size:18px}}
