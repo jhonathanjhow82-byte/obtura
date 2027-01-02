@@ -366,10 +366,13 @@ const REGRAS = () => { const r = S.d.rules, reais = c => R(c).replace(',00', '')
   ['O que não pode', ['Comprar pelo próprio link, criar conta falsa ou pagar para alguém assinar.', 'Mandar mensagem em massa para quem não pediu, ou anunciar usando o nome do Obtura sem combinar antes.', 'Colocar o seu cupom em site de desconto.', 'Prometer o que o aplicativo não faz, ou um desconto que não é o do seu cupom.', 'Quem fizer isso perde a comissão dessas vendas, e a parceria pode acabar na hora, sem os 30 dias.']],
   ['Publicidade, imposto e dados', ['Quando divulgar, deixe claro que é parceria. Pode ser com #publi.', 'Você divulga do seu jeito e no seu horário. Não é funcionário nem representante do Obtura, não fecha venda em nome dele e pode divulgar outros aplicativos.', 'Cada saque fica registrado com o seu nome, CPF, valor e dia.', 'O imposto sobre o que você recebe é seu. O Obtura pode pedir recibo ou nota e descontar o que a lei mandar, sempre avisando antes.', 'Os nomes que aparecem aqui são só para você acompanhar. Não mostre, não guarde e não chame ninguém por causa deles.']],
 ]; };
-tela.regras = () => { const ok = aceitou(), antes = eu().rules_version && !ok, dt = `${extenso(S.d.rules.version).replace(/^1 de/, '1º de')} de ${S.d.rules.version.slice(0, 4)}`;
-  const t = REGRAS().map(([h, l]) => `<section class="${cel() ? '' : 'card '}regra"><h2>${h}</h2>${l.map(x => `<p>${x}</p>`).join('')}</section>`).join('');
-  const fim = ok ? `<p class="mut ctr">Você aceitou em ${dm(dia(eu().rules_at))}.</p>` : `<div class="ctr"><button class="btn" style="width:280px;max-width:100%" data-a="aceitar">Li e aceito</button><br><button class="b6" style="margin-top:18px" data-a="depois">Ler depois</button></div>`;
-  return moldura('regras', `${cab(antes ? 'As regras mudaram' : 'Regras da parceria', `Valem desde ${dt}`)}<div class="regras">${t}</div>${fim}`, cel() && ok ? { volta: '#menu' } : {}); };
+const regrasDesde = () => `Valem desde ${extenso(S.d.rules.version).replace(/^1 de/, '1º de')} de ${S.d.rules.version.slice(0, 4)}`;
+const textoRegras = c => REGRAS().map(([h, l]) => `<section class="${c}regra"><h2>${h}</h2>${l.map(x => `<p>${x}</p>`).join('')}</section>`).join('');
+/** A primeira entrada: só as regras, sem menu nem outro botão. Sem o aceite, nada do painel abre. */
+const portao = () => `<main class="portao"><img src="logo.png" alt="">${cab('Regras da parceria', regrasDesde())}<div class="regras">${textoRegras('')}</div><p class="mut">Sem o seu aceite, a parceria não continua.</p><button class="btn" data-a="aceitar">Eu aceito</button></main>`;
+tela.regras = () => { const ok = aceitou();
+  const fim = ok ? `<p class="mut ctr">Você aceitou em ${dm(dia(eu().rules_at))}.</p>` : `<div class="ctr"><button class="btn" style="width:280px;max-width:100%" data-a="aceitar">Eu aceito</button><br><button class="b6" style="margin-top:18px" data-a="depois">Ler depois</button></div>`;
+  return moldura('regras', `${cab(ok ? 'Regras da parceria' : 'As regras mudaram', regrasDesde())}<div class="regras">${textoRegras(cel() ? '' : 'card ')}</div>${fim}`, cel() && ok ? { volta: '#menu' } : {}); };
 tela.menu = () => moldura('menu', `<h1>Menu</h1><div>${[['pessoa', 'Indicações', 'indicacoes'], ['agenda', 'Agenda', 'agenda'], ['video', 'Vídeos', 'videos'], ['grafico', 'Quanto posso ganhar', 'simulador'], ['foto', 'Minhas fotos', 'divulgar/fotos'], ['lapis', 'Meus dados', 'dados'], ['papel', 'Regras da parceria', 'regras']].map(([i, t, h]) => lk(i, t, '', '>', '#' + h)).join('')}</div><div class="ctr" style="margin-top:auto"><p class="mut b6" style="margin-bottom:10px">Seu link</p>${copiavel(LINK())}<p class="mut b6" style="margin:16px 0 10px">Seu cupom</p>${copiavel(CUPOM())}</div>`);
 
 // ---- entrar ----------------------------------------------------------------------------------------------------------------------------------------
@@ -381,8 +384,8 @@ const telaFora = () => { app.innerHTML = `<div class="entrar"><div class="ctr" s
 let ultimaRota = '';
 function pinta() {
   if (!S.d) return; const [r, ...p] = (pinta.rota || location.hash.slice(1) || 'inicio').split('/').map(x => { try { return decodeURIComponent(x); } catch { return ''; } }), f = tela[r] || tela.inicio; grafs = []; depois = []; if (r !== 'sacar') S.saque = null; if (r !== 'criar') S.ed = null;
-  // (sacar pede o aceite; quem aceitou uma versão antiga saca assim mesmo)
-  if (r === 'sacar' && !eu().rules_version) { location.replace('#regras'); recado(FALA.regras, 4000); return; }
+  // (quem aceitou uma versão antiga usa tudo; quem nunca aceitou só vê as regras)
+  if (!eu().rules_version) { if (!$('.portao')) { app.innerHTML = portao(); scrollTo(0, 0); } ultimaRota = ''; return; }
   const novo = location.hash !== ultimaRota, y = scrollY, rola = $('.pil.rola')?.scrollLeft; app.innerHTML = f(...p); ultimaRota = location.hash;
   grafs.forEach((o, i) => { const e = $(`[data-g="${i}"]`); if (e) e.innerHTML = area({ ...o, W: Math.max(200, e.clientWidth) }); }); depois.forEach(x => x()); scrollTo(0, novo ? 0 : y);
   const q = $('.pil.rola'); if (q) { if (!novo && rola) q.scrollLeft = rola; const on = q.querySelector('.on'); if (on && novo) q.scrollLeft = on.offsetLeft - 24; }
@@ -437,7 +440,7 @@ navigator.serviceWorker?.addEventListener('message', e => { if (typeof e.data?.i
 
 async function comeca() {
   try { await busca(); } catch (e) { if (e.status === 401) return telaEntrar(); if (e.status === 403) return telaFora(); app.innerHTML = `<div class="entrar ctr"><div><p class="b6">${fala(e)}</p><button class="btn" style="margin-top:18px" onclick="location.reload()">Abrir de novo</button></div></div>`; return; }
-  guarda.de(eu().code); [S.fotos, S.artes] = [await guarda.todas('fotos'), (await guarda.todas('artes')).reverse()]; S.fotos.reverse(); if (!aceitou()) { S.ia = location.hash.slice(1); if (S.ia !== 'regras') return void (location.hash = 'regras'); } pinta(); veAvisos().then(() => pinta());
+  guarda.de(eu().code); [S.fotos, S.artes] = [await guarda.todas('fotos'), (await guarda.todas('artes')).reverse()]; S.fotos.reverse(); if (eu().rules_version && !aceitou()) { S.ia = location.hash.slice(1); if (S.ia !== 'regras') return void (location.hash = 'regras'); } pinta(); veAvisos().then(() => pinta());
 }
 const fecha = () => { cima.innerHTML = ''; };
 const abre = (h, foco) => { $('#recado').classList.remove('on'); cima.innerHTML = `<div class="veu" data-a="fora"><div class="caixa" role="dialog" aria-modal="true">${h}</div></div>`; if (foco) $(foco)?.focus(); };
@@ -447,7 +450,7 @@ async function poeFotos(arqs) { let ruim = 0, ids = []; for (const a of arqs.sli
 
 const acoes = {
   copiar: v => copia(v), ir: v => { location.hash = v; }, tudo: v => { S.tudo[v] = 1; pinta(); }, filtro: v => { S.filtro = v; S.tudo.ind = 0; history.replaceState(0, '', `#indicacoes/${v}`); ultimaRota = location.hash; pinta(); }, mes: v => { S.mes = v; S.tudo.ganhos = 0; pinta(); }, aba: v => { location.hash = `divulgar/${v}`; }, sub: v => { S.sub = v; pinta(); }, semana: v => { S.semana += +v; pinta(); }, criar: v => { location.hash = `criar/${v}`; }, arte: v => { const a = S.artes.find(x => x.id === +v); location.hash = `criar/${a.o.id}/${v}`; }, modelos: () => { location.hash = 'divulgar/stories'; }, carteira: () => { S.saque = null; location.hash = 'carteira'; },
-  aceitar: async () => { await chama('aceitar', { versao: S.d.rules.version }); await busca(); recado('Regras aceitas'); acoes.depois(); }, depois: () => { location.hash = S.ia && S.ia !== 'regras' ? S.ia : 'inicio'; S.ia = ''; },
+  aceitar: async () => { await chama('aceitar', { versao: S.d.rules.version }); await busca(); recado('Regras aceitas'); if ($('.portao')) { ultimaRota = null; if (location.hash.slice(1) === 'regras') location.hash = 'inicio'; else pinta(); } else acoes.depois(); }, depois: () => { location.hash = S.ia && S.ia !== 'regras' ? S.ia : 'inicio'; S.ia = ''; },
   feito: async v => { await chama('feito', { dia: v, tipo: 'story' }); const t = S.d.tasks.find(x => x.day === v && x.kind === 'story'); if (t) t.done = true; recado('Anotado'); pinta(); },
   valor: v => { S.saque.tocou = 1; S.saque.valor = +v; $('#quanto').value = noCampo(+v); mudouValor(); }, mudar: () => { S.saque = { passo: 'valor', valor: S.saque.valor, tocou: 1 }; pinta(); },
   conferir: () => { if (contaValor() || !S.saque.valor) return; S.saque.passo = eu().cpf ? 'conferir' : 'cpf'; S.saque.pedido = novoPedido(); S.saque.desde = performance.now(); pinta(); },
