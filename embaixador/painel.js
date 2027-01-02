@@ -476,8 +476,18 @@ async function veAvisos() {
     if (S.assinado && localStorage.getItem('painel-aviso') !== k) { await manda(a, { quieto: true }); localStorage.setItem('painel-aviso', k); }
   } catch { S.assinado = false; } finally { S.olhou = 1; }
 }
+/** A resposta ao pedido do navegador. O Edge às vezes esconde o pedido num sino ao lado do endereço e nunca responde: aí a
+ *  tela segue sozinha ('calado'), e se a pessoa permitir mais tarde os avisos ligam na hora. */
+async function respondeu(pedido = Notification.requestPermission()) {
+  const lembra = setTimeout(() => { const b = $('[data-a=permitir]'), t = 'Responda ao pedido do navegador'; b ? b.textContent = t : recado(t, 5000); }, 3000);
+  const r = await Promise.race([pedido.catch(() => 'default'), new Promise(k => setTimeout(k, 9000, 'calado'))]); clearTimeout(lembra);
+  if (r === 'calado') pedido.then(x => x === 'granted' && !S.assinado && ligaAvisos(true), () => {});
+  return r;
+}
 async function ligaAvisos(entrada) {
-  entrada = entrada === true; if (await Notification.requestPermission() !== 'granted') { pinta(); return Notification.permission === 'denied' && !entrada ? ajudaAviso() : undefined; }
+  if (S.ligando) return;
+  entrada = entrada === true; const r = Notification.permission === 'granted' ? 'granted' : await respondeu();
+  if (r !== 'granted') { pinta(); return entrada ? undefined : r === 'denied' ? ajudaAviso() : recado('O navegador não ligou. Veja o sino ao lado do endereço.', 5000); }
   S.ligando = 1; pinta();
   try {
     const r = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
@@ -535,9 +545,12 @@ const acoes = {
     if (pede) { S.pedindo = 1; pinta(); resposta = Notification.requestPermission(); }
     S.aceite = (async () => { try { await chama('aceitar', { versao: S.d.rules.version }); await busca(); } catch (x) { S.pedindo = 0; S.etapa = ''; pinta(); scrollTo(0, document.body.scrollHeight); throw x; } })(); await S.aceite;
     if (location.hash.slice(1) === 'regras') history.replaceState(0, '', '#inicio'); if (!pede) return pinta();
-    const r = await resposta.catch(() => 'default'); S.olhou = 1; S.pedindo = 0; if (r === 'granted') await ligaAvisos(true); if (r !== 'default') viu('avisos'); pinta();
+    const r = await resposta.catch(() => 'default'); S.olhou = 1; S.pedindo = 0; if (r === 'granted' && !S.assinado) await ligaAvisos(true); if (r !== 'default') viu('avisos'); pinta();
   },
-  permitir: async () => { const r = Notification.requestPermission(); await S.aceite; if (await r === 'default') return; S.pedindo = 0; await ligaAvisos(true); viu('avisos'); pinta(); }, semAvisos: async () => { await S.aceite; S.pedindo = 0; viu('avisos'); pinta(); },
+  permitir: async () => {
+    const p = respondeu(); await S.aceite; const r = await p; if (visto('avisos')) return; S.pedindo = 0;
+    if (r === 'granted') await ligaAvisos(true); viu('avisos'); pinta();
+  }, semAvisos: async () => { await S.aceite; S.pedindo = 0; viu('avisos'); pinta(); },
   semAtalho: () => { viu('atalho'); pinta(); }, qual: v => { S.qual = v; pinta(); },
   depois: () => { location.hash = S.ia && S.ia !== 'regras' ? S.ia : 'inicio'; S.ia = ''; },
   feito: async v => { await chama('feito', { dia: v, tipo: 'story' }); const t = S.d.tasks.find(x => x.day === v && x.kind === 'story'); if (t) t.done = true; pinta(); if ($('.quadro')) abreAvisos(); recado('Anotado'); },
