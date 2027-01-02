@@ -723,6 +723,10 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   // celular: tocar em Mac ou Windows abre a escolha e manda o link para o computador
   const sheet = $('#sheet'), NOMES = {mac:'Mac', windows:'Windows', auto:'o computador'};
   let sheetOs = 'mac', linkId = '', linkSent = false;
+  // quem veio por um embaixador leva o código dele no link que vai para o computador: abc123 vira abc1230ref0kaua (até
+  // 40 letras, o que a função lead e a evento aceitam). A página /baixar/ lê de volta e conta o download para ele.
+  const novoLink = () => { const id = window.funil ? funil.novoLink() : Date.now().toString(36), r = window.OBTURA_REF;
+    return r && /^[a-z]{1,25}$/.test(r) ? id.slice(0, 35 - r.length) + '0ref0' + r : id; };
   const linkUrl = os => `https://obturaapp.com.br/baixar/?os=${os}&l=${linkId}&utm_source=celular&utm_medium=link_enviado`;
   const linkText = os => `Obtura para ${NOMES[os]}, teste GRÁTIS por 14 dias. Abra no computador para baixar: ${linkUrl(os)}`;
   const pickOs = os => {
@@ -741,7 +745,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
     window.fbq && fbq('trackCustom', 'LinkCelular', {meio: how, os: sheetOs});
     window.clarity && clarity('set', 'link_celular', how + '_' + sheetOs); } catch(e){}
     linkSent = true; window.funil && funil.send('link_enviado', how + '_' + sheetOs, {l: linkId}); };
-  const openSheet = os => { linkId = window.funil ? funil.novoLink() : Date.now().toString(36); linkSent = false; pickOs(os);
+  const openSheet = os => { linkId = novoLink(); linkSent = false; pickOs(os);
     sheet.classList.remove('off'); void sheet.offsetWidth; sheet.classList.add('on'); sheet.setAttribute('aria-hidden','false'); };
   const closeSheet = () => { if (!sheet.classList.contains('on')) return;
     if (!linkSent && window.funil) funil.send('fechou_envio', sheetOs, {l: linkId});
@@ -775,7 +779,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
     const email = $('#heroEmail').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast('Confira o e-mail.'); $('#heroEmail').focus(); return; }
     const btn = $('#heroSend'); btn.disabled = true; btn.textContent = 'Enviando…';
-    linkId = window.funil ? funil.novoLink() : Date.now().toString(36); sheetOs = 'auto';
+    linkId = novoLink(); sheetOs = 'auto';
     let ok = false;
     try {
       const r = await fetch(LEAD_URL, {method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -871,6 +875,7 @@ const FALLBACK = "https://ig.me/m/obturaapp"; // enquanto não houver link: dire
   if (HERO) tag('hero', HERO);
   step('visita', HERO ? 'hero_' + HERO : undefined);
   document.querySelectorAll('.dl a').forEach(a => a.addEventListener('click', () => refEvent('download_' + a.dataset.os)));
+  $('#dlWinDireto')?.addEventListener('click', () => refEvent('download_windows'));
   ['#mobShare', '#mobWa', '#mobMail', '#mobCopy'].forEach(id => $(id)?.addEventListener('click', () => refEvent('link_celular')));
 
   // revelar ao entrar na tela

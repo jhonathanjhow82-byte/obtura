@@ -117,14 +117,19 @@ small a,p a{color:var(--branco)}
   if (os === 'windows' && f.os === 'windows' && !f.celular) a.href = 'ms-windows-store://pdp/?productid=9P71FGQ9JVJ6&mode=mini';
   if (os === 'windows') a.textContent = 'Baixar na Microsoft Store';
   if (os === 'mac') a.setAttribute('download', '');
+  // o embaixador que trouxe a pessoa: vem no link que o celular mandou (...0ref0kaua), ou ficou guardado neste navegador
+  const daqui = () => { try { return Date.now() - localStorage.getItem('obtura_ref_t') < 30 * 864e5 ? localStorage.getItem('obtura_ref') : null; } catch(e) { return null; } };
+  const ref = ((l || '').match(/0ref0([a-z]{1,25})$/) || [])[1] || daqui();
+  const doEmbaixador = () => { if (!ref) return; const u = 'https://oqclsemdwzpsdyjbfxyh.supabase.co/functions/v1/ref', body = JSON.stringify({code: ref, event: 'download_' + os, mobile: false});
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(u, body))) fetch(u, {method: 'POST', body, keepalive: true, headers: {'Content-Type': 'text/plain'}}).catch(() => {}); } catch(e){} };
   let counted = false;
-  const baixou = () => { if (counted) return; counted = true;
+  const baixou = () => { if (counted) return; counted = true; doEmbaixador();
     f.send('baixou_do_link', os, {l});
     track('Download', {os, dispositivo: 'computador', origem: 'link_enviado'});
     tag('baixou', os);
     try { window.gtag && gtag('event', 'conversion', {send_to: 'AW-18558939916/twg9CMbU8LIdEIzmy5FF'}); } catch(e){} };
   a.addEventListener('click', baixou);
-  document.getElementById('baixarDireto').addEventListener('click', () => { if (counted) return; counted = true;
+  document.getElementById('baixarDireto').addEventListener('click', () => { if (counted) return; counted = true; doEmbaixador();
     f.send('baixou_do_link', 'windows_direto', {l});
     track('Download', {os: 'windows_direto', dispositivo: 'computador', origem: 'link_enviado'});
     tag('baixou', 'windows_direto');
