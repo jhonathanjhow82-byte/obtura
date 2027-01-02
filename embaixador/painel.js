@@ -415,7 +415,8 @@ async function ligaAvisos() {
     const r = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
     let a = await r.pushManager.getSubscription(); const k = chaveAviso();
     if (a && (!a.options.applicationServerKey || new Uint8Array(a.options.applicationServerKey).some((b, i) => b !== k[i]))) { await a.unsubscribe(); a = null; }
-    a ||= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k });
+    // (sem internet boa, o pedido à Apple ou ao Google às vezes fica esperando para sempre)
+    a ||= await Promise.race([r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }), new Promise((_, no) => setTimeout(() => no(new Error('demorou')), 25000))]);
     await manda(a); localStorage.setItem('painel-aviso', `${a.endpoint} ${eu().code}`); S.assinado = true;
     if (S.instala && !noAtalho()) abre(`<h1>Avisos ligados</h1><p class="mut">Quer o Obtura na tela inicial,<br>como um aplicativo?</p><button class="btn w" data-a="instala">Colocar na tela inicial</button><button class="b6" style="margin-top:18px" data-a="fecha">Agora não</button>`); else recado('Avisos ligados');
   } catch (e) { recado(e instanceof Falha ? fala(e) : 'Não deu para ligar agora. Tente de novo.', 4000); } finally { S.ligando = 0; pinta(); }
