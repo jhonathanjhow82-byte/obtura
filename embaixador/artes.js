@@ -6,7 +6,10 @@ const imagens = new Map();
 /** Uma imagem pronta para desenhar (guardada na memória), ou null se não abrir. */
 const imagem = src => {
   if (!src) return Promise.resolve(null);
-  if (!imagens.has(src)) imagens.set(src, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { imagens.delete(src); ok(null); }; i.src = src; }));
+  if (!imagens.has(src)) imagens.set(src, new Promise(ok => {
+    // (internet ruim no celular: tenta de novo antes de deixar o quadro sem foto)
+    let n = 0; const tenta = () => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { if (++n < 5 && !/^(data|blob):/.test(src)) return setTimeout(tenta, 400 * n); imagens.delete(src); ok(null); }; i.src = src; }; tenta();
+  }));
   return imagens.get(src);
 };
 const exemplo = f => `fotos/${f}.jpg`;
