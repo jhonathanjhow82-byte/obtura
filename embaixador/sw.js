@@ -4,7 +4,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
   let a = {};
   try { a = e.data.json(); } catch { /* (veio vazio: ainda assim o celular exige mostrar algo) */ }
-  e.waitUntil(self.registration.showNotification(a.title || 'Obtura', { body: a.body || 'Tem novidade no seu painel.', tag: a.tag || 'obtura', icon: 'icone-192.png', badge: 'selo.png', lang: 'pt-BR', data: { url: a.url || '#inicio' } }));
+  e.waitUntil(self.registration.showNotification(a.title || 'Obtura', { body: a.body || 'Tem novidade no seu painel.', tag: a.tag || 'obtura', icon: 'obtura-192.png', badge: 'selo.png', lang: 'pt-BR', data: { url: a.url || '#inicio' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
