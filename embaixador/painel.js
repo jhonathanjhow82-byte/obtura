@@ -90,7 +90,7 @@ let grafs = [], depois = [];
 const graf = o => { grafs.push(o); return `<div class="graf" data-g="${grafs.length - 1}" style="height:${o.H}px"></div>`; };
 const MENU = [['inicio', 'Início'], ['indicacoes', 'Indicações'], ['ganhos', 'Ganhos'], ['carteira', 'Carteira'], ['divulgar/stories', 'Divulgar'], ['agenda', 'Agenda'], ['videos', 'Vídeos']];
 const NAV = [['casa', 'inicio', 'Início'], ['grafico', 'ganhos', 'Ganhos'], ['carteira', 'carteira', 'Carteira'], ['story', 'divulgar/stories', 'Divulgar'], ['menu', 'menu', 'Menu']];
-const DONO = { simulador: 'ganhos', sacar: 'carteira', criar: 'divulgar', indicacao: 'indicacoes' }, NOMENU = { regras: 1, indicacoes: 1, indicacao: 1, agenda: 1, videos: 1, dados: 1, menu: 1 };
+const DONO = { simulador: 'ganhos', sacar: 'carteira', criar: 'divulgar', indicacao: 'indicacoes' }, NOMENU = { regras: 1, indicacoes: 1, indicacao: 1, agenda: 1, videos: 1, dados: 1, atalho: 1, menu: 1 };
 /** O que a equipe avisou, com os 30 dias das regras: a parceria acaba, ou a porcentagem muda. */
 const avisoParceria = () => { const r = S.d.rules, c = (t, s) => `<div class="card ctr"><b class="b6">${t}</b><p class="mut">${s}</p></div>`;
   if (r.ends_at) return Date.parse(r.ends_at) <= agora() ? c(`A parceria terminou em ${dm(dia(r.ends_at))}`, 'Pagamento novo não gera mais comissão.<br>O que está na carteira continua seu.') : c(`A parceria termina em ${dm(dia(r.ends_at))}`, 'Até lá nada muda.<br>O que está na carteira continua seu.');
@@ -373,7 +373,7 @@ const portao = () => `<main class="portao"><img src="logo.png" alt="">${cab('Reg
 tela.regras = () => { const ok = aceitou();
   const fim = ok ? `<p class="mut ctr">Você aceitou em ${dm(dia(eu().rules_at))}.</p>` : `<div class="ctr"><button class="btn" style="width:280px;max-width:100%" data-a="aceitar">Eu aceito</button><br><button class="b6" style="margin-top:18px" data-a="depois">Ler depois</button></div>`;
   return moldura('regras', `${cab(ok ? 'Regras da parceria' : 'As regras mudaram', regrasDesde())}<div class="regras">${textoRegras(cel() ? '' : 'card ')}</div>${fim}`, cel() && ok ? { volta: '#menu' } : {}); };
-tela.menu = () => moldura('menu', `<h1>Menu</h1><div>${[['pessoa', 'Indicações', 'indicacoes'], ['agenda', 'Agenda', 'agenda'], ['video', 'Vídeos', 'videos'], ['grafico', 'Quanto posso ganhar', 'simulador'], ['foto', 'Minhas fotos', 'divulgar/fotos'], ['lapis', 'Meus dados', 'dados'], ['papel', 'Regras da parceria', 'regras']].map(([i, t, h]) => lk(i, t, '', '>', '#' + h)).join('')}</div><div class="ctr" style="margin-top:auto"><p class="mut b6" style="margin-bottom:10px">Seu link</p>${copiavel(LINK())}<p class="mut b6" style="margin:16px 0 10px">Seu cupom</p>${copiavel(CUPOM())}</div>`);
+tela.menu = () => moldura('menu', `<h1>Menu</h1><div>${[['pessoa', 'Indicações', 'indicacoes'], ['agenda', 'Agenda', 'agenda'], ['video', 'Vídeos', 'videos'], ['grafico', 'Quanto posso ganhar', 'simulador'], ['foto', 'Minhas fotos', 'divulgar/fotos'], ['lapis', 'Meus dados', 'dados'], ['papel', 'Regras da parceria', 'regras'], ...(noAtalho() ? [] : [['celular', 'Obtura na tela inicial', 'atalho']])].map(([i, t, h]) => lk(i, t, '', '>', '#' + h)).join('')}</div><div class="ctr" style="margin-top:auto"><p class="mut b6" style="margin-bottom:10px">Seu link</p>${copiavel(LINK())}<p class="mut b6" style="margin:16px 0 10px">Seu cupom</p>${copiavel(CUPOM())}</div>`);
 
 // ---- entrar ----------------------------------------------------------------------------------------------------------------------------------------
 const telaEntrar = (erro = '', email = '') => { S.d = null; app.innerHTML = `<div class="entrar"><form id="entrar"><img src="logo.png" alt="" style="height:64px"><h1 style="margin:14px 0 8px">Painel do Embaixador</h1><p class="mut" style="font-size:16px;margin-bottom:28px">Entre com a sua conta do Obtura</p><label><span class="rot">E-mail</span><input class="campo" id="email" type="email" autocomplete="username" required value="${esc(email)}"></label><label><span class="rot">Senha</span><input class="campo" id="senha" type="password" autocomplete="current-password" required></label><p class="erro" id="erroE" style="min-height:22px;margin-top:14px">${erro}</p><button class="btn w" style="height:50px;margin-top:10px">Entrar</button><p class="mut" style="margin:20px 0">ou</p><div class="g2" style="gap:12px;grid-template-columns:1fr 1fr">${['google', 'apple'].map(p => `<a class="btn o w" href="${CFG.servidor}/auth/v1/authorize?provider=${p}&redirect_to=${encodeURIComponent(location.origin + location.pathname)}">${maius(p)}</a>`).join('')}</div><button type="button" class="b6" style="margin-top:26px" data-a="esqueci">Esqueci minha senha</button></form></div>`;
@@ -384,8 +384,9 @@ const telaFora = () => { app.innerHTML = `<div class="entrar"><div class="ctr" s
 let ultimaRota = '';
 function pinta() {
   if (!S.d) return; const [r, ...p] = (pinta.rota || location.hash.slice(1) || 'inicio').split('/').map(x => { try { return decodeURIComponent(x); } catch { return ''; } }), f = tela[r] || tela.inicio; grafs = []; depois = []; if (r !== 'sacar') S.saque = null; if (r !== 'criar') S.ed = null;
-  // (quem aceitou uma versão antiga usa tudo; quem nunca aceitou só vê as regras)
-  if (!eu().rules_version) { if (!$('.portao')) { app.innerHTML = portao(); scrollTo(0, 0); } ultimaRota = ''; return; }
+  // (quem aceitou uma versão antiga usa tudo; quem nunca aceitou só vê as regras; depois vêm as notificações e o ícone)
+  const et = etapa(); if (et) { const k = `${et} ${S.qual} ${!!S.instala} ${S.ligando}`, y = S.etapa?.startsWith(`${et} `) ? scrollY : 0; if (S.etapa !== k || !$('.portao')) { app.innerHTML = { regras: portao, avisos: telaAvisos, atalho: telaAtalho }[et](); S.etapa = `${et} ${S.qual} ${!!S.instala} ${S.ligando}`; scrollTo(0, y); } ultimaRota = ''; return; }
+  S.etapa = '';
   const novo = location.hash !== ultimaRota, y = scrollY, rola = $('.pil.rola')?.scrollLeft; app.innerHTML = f(...p); ultimaRota = location.hash;
   grafs.forEach((o, i) => { const e = $(`[data-g="${i}"]`); if (e) e.innerHTML = area({ ...o, W: Math.max(200, e.clientWidth) }); }); depois.forEach(x => x()); scrollTo(0, novo ? 0 : y);
   const q = $('.pil.rola'); if (q) { if (!novo && rola) q.scrollLeft = rola; const on = q.querySelector('.on'); if (on && novo) q.scrollLeft = on.offsetLeft - 24; }
@@ -409,10 +410,10 @@ async function veAvisos() {
     const r = await navigator.serviceWorker.register('sw.js'), a = await r.pushManager.getSubscription(), k = a && `${a.endpoint} ${eu().code}`;
     S.assinado = !!a && Notification.permission === 'granted' && localStorage.getItem('painel-aviso') !== 'nao';
     if (S.assinado && localStorage.getItem('painel-aviso') !== k) { await manda(a, { quieto: true }); localStorage.setItem('painel-aviso', k); }
-  } catch { S.assinado = false; }
+  } catch { S.assinado = false; } finally { S.olhou = 1; }
 }
-async function ligaAvisos() {
-  if (await Notification.requestPermission() !== 'granted') { pinta(); return Notification.permission === 'denied' ? ajudaAviso() : undefined; }
+async function ligaAvisos(entrada) {
+  entrada = entrada === true; if (await Notification.requestPermission() !== 'granted') { pinta(); return Notification.permission === 'denied' && !entrada ? ajudaAviso() : undefined; }
   S.ligando = 1; pinta();
   try {
     const r = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
@@ -420,8 +421,7 @@ async function ligaAvisos() {
     if (a && (!a.options.applicationServerKey || new Uint8Array(a.options.applicationServerKey).some((b, i) => b !== k[i]))) { await a.unsubscribe(); a = null; }
     // (sem internet boa, o pedido à Apple ou ao Google às vezes fica esperando para sempre)
     a ||= await Promise.race([r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }), new Promise((_, no) => setTimeout(() => no(new Error('demorou')), 25000))]);
-    await manda(a); localStorage.setItem('painel-aviso', `${a.endpoint} ${eu().code}`); S.assinado = true;
-    if (S.instala && !noAtalho()) abre(`<h1>Avisos ligados</h1><p class="mut">Quer o Obtura na tela inicial,<br>como um aplicativo?</p><button class="btn w" data-a="instala">Colocar na tela inicial</button><button class="b6" style="margin-top:18px" data-a="fecha">Agora não</button>`); else recado('Avisos ligados');
+    await manda(a); localStorage.setItem('painel-aviso', `${a.endpoint} ${eu().code}`); S.assinado = true; recado('Notificações ligadas');
   } catch (e) { recado(e instanceof Falha ? fala(e) : 'Não deu para ligar agora. Tente de novo.', 4000); } finally { S.ligando = 0; pinta(); }
 }
 async function desligaAvisos(quieto) {
@@ -430,12 +430,26 @@ async function desligaAvisos(quieto) {
   if (a) { await chama('aparelho_sai', { endereco: a.endpoint }).catch(() => {}); await a.unsubscribe().catch(() => {}); }
   if (!quieto) { pinta(); recado('Avisos desligados'); }
 }
-const passo = (n, t) => `<div class="lk" style="cursor:default"><span class="num mut" style="width:22px">${n}</span><span class="t" style="text-align:left">${t}</span></div>`;
-const ajudaAviso = () => abre(comoAvisa() === 'atalho' ? `<h1>Avisos no iPhone</h1><p class="mut">No iPhone, o aviso chega<br>pelo atalho da tela inicial.</p>${passo(1, 'Abra esta página no Safari')}${passo(2, 'Toque em Compartilhar<br><span class="mut sm">Fica no menu ao lado do endereço</span>')}${passo(3, 'Toque em Ver Mais e em<br>Adicionar à Tela de Início')}${passo(4, 'Abra o Obtura pelo atalho')}${passo(5, 'Toque em Ligar avisos')}<button class="btn w" style="margin-top:22px" data-a="fecha">Entendi</button>` : `<h1>Avisos bloqueados</h1><p class="mut">Este ${cel() ? 'celular' : 'navegador'} está bloqueando os avisos do Obtura.<br>Libere as notificações nos ajustes<br>e abra o painel de novo.</p><button class="btn w" data-a="fecha">Entendi</button>`);
+// ---- a entrada, uma vez em cada aparelho: as regras, as notificações e o ícone na tela inicial -------------------------------
+const visto = k => !!localStorage.getItem(`painel-viu-${k}`), viu = k => localStorage.setItem(`painel-viu-${k}`, '1');
+const etapa = () => S.pedindo ? 'avisos' : !eu().rules_version ? 'regras' : !visto('avisos') && comoAvisa() === 'desligado' && (Notification.permission === 'default' || S.olhou) ? 'avisos' : !visto('atalho') && !noAtalho() ? 'atalho' : '';
+const telaAvisos = () => `<main class="portao"><img src="logo.png" alt="">${cab('Ligue as notificações', 'Saiba na hora quando alguém criar a conta pelo seu link.')}<div class="aviso"><img src="icone-branco-192.png" alt=""><span><b>Camila R. criou a conta</b><br>Veio pelo seu link.</span></div><button class="btn" data-a="permitir" ${S.ligando ? 'disabled' : ''}>${S.ligando ? 'Ligando' : 'Permitir'}</button><br><button class="b6 nao" data-a="semAvisos">Agora não</button></main>`;
+/** Os prints são dos celulares de verdade. Cada passo: o que fazer e onde fica o botão no recorte (esquerda, alto, largura e altura, em %). */
+const PASSOS = {
+  iphone: [['Toque no menu, ao lado do endereço', [21.7, 41.5, 11.2, 28], 'Se o botão Compartilhar já aparece embaixo, toque direto nele.'], ['Toque em Compartilhar', [6, 17, 88, 42]], ['Toque em Ver Mais', [74.5, 4, 20.5, 66]], ['Toque em Adicionar à Tela de Início', [4, 44.5, 92, 30.5]], ['Toque em Adicionar', [67.8, 2.8, 29.4, 34.5]], ['Pronto. Agora entre pelo ícone', 0, 'Entre com a sua conta e toque em Permitir.']],
+  android: [['Toque nos três pontinhos', [89, 8.6, 10, 25]], ['Toque em Adicionar à tela inicial', [3, 29, 93.5, 42.5]], ['Toque em Instalar', [5.4, 42, 89.2, 42.5]], ['Toque em Instalar de novo', [73.5, 56, 18, 26]], ['Pronto. Agora entre pelo ícone', 0]],
+};
+const ANDROID = /Android/i.test(navigator.userAgent);
+// (com parágrafos e listas o Safari acha que é uma matéria e oferece o Leitor: o menu dele fica diferente do print)
+const noCerto = q => q === 'iphone' ? /Version\/.+Safari/.test(navigator.userAgent) && IPHONE : ANDROID && /Chrome\//.test(navigator.userAgent) && !/; wv|SamsungBrowser|Instagram|FBA|OPR|EdgA/.test(navigator.userAgent);
+const ensina = () => { const q = S.qual ||= ANDROID ? 'android' : 'iphone', nav = q === 'iphone' ? 'Safari' : 'Chrome', ja = S.instala && ANDROID && q === 'android'; return `${pil([['iphone', 'iPhone'], ['android', 'Android']], q, 'qual')}${ja ? '<button class="btn ja" data-a="instala">Colocar agora</button><div class="mut onde">Ou siga os passos.</div>' : `<div class="mut onde">${!cel() ? `No celular, abra<br>obturaapp.com.br/embaixador no ${nav}.` : noCerto(q) ? '' : `Abra esta página no ${nav}.`}</div>`}<div class="passos">${PASSOS[q].map(([t, r, s], i) => `<div><b>${i + 1}. ${t}</b>${s ? `<div class="mut sm">${s}</div>` : ''}<div class="${r ? 'print' : 'print ico'}"><img src="passos/${q}-${i + 1}.jpg" alt="">${r ? `<i style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></i>` : ''}</div></div>`).join('')}</div>`; };
+const telaAtalho = () => `<div class="portao"><img src="logo.png" alt="">${cab('Obtura na tela inicial', 'Abre como um aplicativo.')}${ensina()}<button class="btn" data-a="semAtalho">Continuar</button></div>`;
+tela.atalho = () => moldura('atalho', `${cab('Obtura na tela inicial', 'Abre como um aplicativo.')}<div class="portao solto">${ensina()}</div>`, cel() ? { volta: '#menu' } : {});
+const ajudaAviso = () => comoAvisa() === 'atalho' ? void (location.hash = 'atalho') : abre(`<h1>Avisos bloqueados</h1><p class="mut">Este ${cel() ? 'celular' : 'navegador'} está bloqueando os avisos do Obtura.<br>Libere as notificações nos ajustes<br>e abra o painel de novo.</p><button class="btn w" data-a="fecha">Entendi</button>`);
 const botaoAviso = (c = 'btn w') => ({ desligado: `<button class="${c}" data-a="ligaAviso" ${S.ligando ? 'disabled' : ''}>${S.ligando ? 'Ligando' : 'Ligar avisos'}</button>`, atalho: `<button class="${c}" data-a="ajudaAviso">Ver como ligar</button>`, bloqueado: `<button class="${c}" data-a="ajudaAviso">Ver como liberar</button>`, ligado: `<button class="${c}" data-a="desligaAviso">${cel() ? 'Desligar avisos neste celular' : 'Desligar avisos'}</button>` })[comoAvisa()] || '';
 /** O convite na tela de início do celular, até a pessoa ligar ou dispensar. */
 const cartaoAviso = () => ['desligado', 'atalho'].includes(comoAvisa()) && !localStorage.getItem('painel-sem-convite') ? `<div class="card ctr"><b class="b6">Receba avisos no celular</b><p class="mut" style="margin:4px 0 16px;text-wrap:balance">Saiba na hora quando alguém criar a conta pelo seu link.</p>${botaoAviso()}<button class="copi" data-a="semConvite" style="margin-top:14px">Agora não</button></div>` : '';
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.instala = e; });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.instala = e; if (S.etapa?.startsWith('atalho') || location.hash === '#atalho') pinta(); });
 navigator.serviceWorker?.addEventListener('message', e => { if (typeof e.data?.ir === 'string') { location.hash = e.data.ir; atualiza(); } });
 
 async function comeca() {
@@ -450,7 +464,18 @@ async function poeFotos(arqs) { let ruim = 0, ids = []; for (const a of arqs.sli
 
 const acoes = {
   copiar: v => copia(v), ir: v => { location.hash = v; }, tudo: v => { S.tudo[v] = 1; pinta(); }, filtro: v => { S.filtro = v; S.tudo.ind = 0; history.replaceState(0, '', `#indicacoes/${v}`); ultimaRota = location.hash; pinta(); }, mes: v => { S.mes = v; S.tudo.ganhos = 0; pinta(); }, aba: v => { location.hash = `divulgar/${v}`; }, sub: v => { S.sub = v; pinta(); }, semana: v => { S.semana += +v; pinta(); }, criar: v => { location.hash = `criar/${v}`; }, arte: v => { const a = S.artes.find(x => x.id === +v); location.hash = `criar/${a.o.id}/${v}`; }, modelos: () => { location.hash = 'divulgar/stories'; }, carteira: () => { S.saque = null; location.hash = 'carteira'; },
-  aceitar: async () => { await chama('aceitar', { versao: S.d.rules.version }); await busca(); recado('Regras aceitas'); if ($('.portao')) { ultimaRota = null; if (location.hash.slice(1) === 'regras') location.hash = 'inicio'; else pinta(); } else acoes.depois(); }, depois: () => { location.hash = S.ia && S.ia !== 'regras' ? S.ia : 'inicio'; S.ia = ''; },
+  aceitar: async () => {
+    if (!$('.portao')) { await chama('aceitar', { versao: S.d.rules.version }); await busca(); recado('Regras aceitas'); return acoes.depois(); }
+    // (o celular só deixa perguntar dentro do toque: a pergunta sai junto com o aceite)
+    const pede = !visto('avisos') && comoAvisa() === 'desligado'; let resposta;
+    if (pede) { S.pedindo = 1; pinta(); resposta = Notification.requestPermission(); }
+    S.aceite = (async () => { try { await chama('aceitar', { versao: S.d.rules.version }); await busca(); } catch (x) { S.pedindo = 0; S.etapa = ''; pinta(); scrollTo(0, document.body.scrollHeight); throw x; } })(); await S.aceite;
+    if (location.hash.slice(1) === 'regras') history.replaceState(0, '', '#inicio'); if (!pede) return pinta();
+    const r = await resposta.catch(() => 'default'); S.olhou = 1; S.pedindo = 0; if (r === 'granted') await ligaAvisos(true); if (r !== 'default') viu('avisos'); pinta();
+  },
+  permitir: async () => { const r = Notification.requestPermission(); await S.aceite; if (await r === 'default') return; S.pedindo = 0; await ligaAvisos(true); viu('avisos'); pinta(); }, semAvisos: async () => { await S.aceite; S.pedindo = 0; viu('avisos'); pinta(); },
+  semAtalho: () => { viu('atalho'); pinta(); }, qual: v => { S.qual = v; pinta(); },
+  depois: () => { location.hash = S.ia && S.ia !== 'regras' ? S.ia : 'inicio'; S.ia = ''; },
   feito: async v => { await chama('feito', { dia: v, tipo: 'story' }); const t = S.d.tasks.find(x => x.day === v && x.kind === 'story'); if (t) t.done = true; recado('Anotado'); pinta(); },
   valor: v => { S.saque.tocou = 1; S.saque.valor = +v; $('#quanto').value = noCampo(+v); mudouValor(); }, mudar: () => { S.saque = { passo: 'valor', valor: S.saque.valor, tocou: 1 }; pinta(); },
   conferir: () => { if (contaValor() || !S.saque.valor) return; S.saque.passo = eu().cpf ? 'conferir' : 'cpf'; S.saque.pedido = novoPedido(); S.saque.desde = performance.now(); pinta(); },
@@ -472,7 +497,7 @@ const acoes = {
   linkvideo: () => pergunta('Link do vídeo', 'Do Google Drive, WeTransfer, Dropbox, iCloud ou OneDrive', '<input class="campo" type="url" inputmode="url" autocomplete="off" placeholder="https://" aria-label="Link do vídeo">', 'Enviar', async v => { const m = mesVideo(); await chama('video', { mes: m, link: (v || '').trim() }); await busca(); recado('Vídeo enviado. Agora vamos conferir', 4000); }),
   outrovideo: () => { S.solto = null; fecha(); acoes.escolhevideo(); }, mandavideo: () => { const a = S.solto; S.solto = null; fecha(); if (a) enviaVideo(a, 1); },
   dado: v => { const [, t, x] = DADOS().find(d => d[0] === v), mail = v === 'email'; pergunta(t, mail ? 'Mandamos um link para confirmar no e-mail novo' : { celular: 'Com o DDD', instagram: 'Só o seu usuário', cidade: 'Cidade e estado' }[v], `<input class="campo ctr" ${mail ? 'type="email" required' : v === 'celular' ? 'type="tel"' : ''} value="${esc(x)}" maxlength="80" aria-label="${t}">`, 'Guardar', async n => { if (mail) { if (n.trim().toLowerCase() === (x || '').toLowerCase()) return; await auth('user', { email: n.trim() }, 'PUT', await token()); recado('Confirme no e-mail novo', 4000); return; } await chama('dado', { campo: v, valor: n }); await busca(); recado('Guardado'); }); },
-  ligaAviso: ligaAvisos, desligaAviso: () => desligaAvisos(), ajudaAviso: () => ajudaAviso(), semConvite: () => { localStorage.setItem('painel-sem-convite', '1'); pinta(); }, instala: async () => { fecha(); const i = S.instala; S.instala = null; await i?.prompt(); },
+  ligaAviso: ligaAvisos, desligaAviso: () => desligaAvisos(), ajudaAviso: () => ajudaAviso(), semConvite: () => { localStorage.setItem('painel-sem-convite', '1'); pinta(); }, instala: async () => { const i = S.instala; S.instala = null; await i?.prompt(); if ((await i?.userChoice)?.outcome === 'accepted') { viu('atalho'); recado('Pronto. O ícone está na tela inicial', 4000); if (location.hash === '#atalho') location.hash = 'inicio'; } pinta(); },
   avisar: async v => { const q = !avisa(v); eu().notify = { ...eu().notify, [v]: q }; pinta(); try { await chama('avisar', { qual: v, ligado: q }); } catch (e) { eu().notify[v] = !q; pinta(); recado(fala(e)); } },
   senha: () => pergunta('Trocar senha', `Mandamos um link para ${esc(eu().email || 'o seu e-mail')}`, '', 'Mandar o link', async () => { await auth('recover', { email: eu().email }); recado('Veja o seu e-mail', 4000); }),
   esqueci: async () => { const m = $('#email').value.trim(); if (!/.@.+\../.test(m)) { $('#erroE').textContent = 'Escreva o seu e-mail primeiro.'; $('#email').focus(); return; } try { await auth('recover', { email: m }); recado('Veja o seu e-mail', 4000); } catch (e) { $('#erroE').textContent = fala(e); } },

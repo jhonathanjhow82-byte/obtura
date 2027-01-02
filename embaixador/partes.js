@@ -2,7 +2,7 @@
 'use strict';
 const P = {
   sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>', baixar: '<path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/>',
-  subir: '<path d="M12 16V5M7.5 9 12 4.500 16.500 9M5 20h14"/>', pessoa: '<circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.8-4 3.500-6 7-6s6.200 2 7 6"/>',
+  subir: '<path d="M12 16V5M7.5 9 12 4.500 16.500 9M5 20h14"/>', celular: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>', pessoa: '<circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.8-4 3.500-6 7-6s6.200 2 7 6"/>',
   elo: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>', ok: '<path d="M5 12.500 10 17 19 7.500"/>',
   relogio: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>', dinheiro: '<rect x="3.500" y="6.500" width="17" height="11" rx="2"/><circle cx="12" cy="12" r="2.500"/>',
   story: '<rect x="7" y="3.500" width="10" height="17" rx="2.500"/><path d="M12 9v6M9 12h6"/>', video: '<rect x="3.500" y="6.500" width="12" height="11" rx="2"/><path d="m15.500 11 5-3v8l-5-3"/>',
