@@ -77,7 +77,9 @@ const fazer = () => {
   const h = hoje(), l = [], rec = S.d.withdrawals[0]?.state === 'recusado' && S.d.withdrawals[0];
   if (rec && S.d.wallet.available >= S.d.rules.min) l.push({ i: 'carteira', t: 'Ver o Pix que voltou', s: 'O dinheiro está na carteira', b: 'Ver', ir: '#carteira', d: h });
   const rv = deNovo(); if (rv) l.push({ i: 'video', t: rv.state === 'errado' ? 'Mandar o vídeo certo' : 'Gravar o vídeo de novo', s: `Vídeo de ${nomeMes(rv.month)}`, b: 'Enviar vídeo', ir: '#videos', d: h, hoje: true, avisado: 1, tar: { kind: 'video', day: h } });
-  for (const k of S.d.tasks) { if (k.done || k.checking || k.day < mais(h, k.kind === 'video' ? -20 : -3)) continue; const n = entre(h, k.day), q = n < 0 ? `Era ${quando(k.day + 'T15:00:00Z')}` : n === 0 ? 'É hoje' : n === 1 ? 'É amanhã' : extenso(k.day);
+  // (um story de cada vez: o de hoje, ou o último atrasado, ou o próximo; atraso nunca vira "Tudo em dia")
+  const st = S.d.tasks.filter(k => k.kind === 'story' && !k.done), vez = st.filter(k => k.day <= h).at(-1) || st[0];
+  for (const k of S.d.tasks) { if (k.done || k.checking || (k.kind === 'story' ? k !== vez : k.day < mais(h, -20) && k.day.slice(0, 7) !== h.slice(0, 7))) continue; const n = entre(h, k.day), q = n < 0 ? `Era ${quando(k.day + 'T15:00:00Z')}` : n === 0 ? 'É hoje' : n === 1 ? 'É amanhã' : extenso(k.day);
     if (k.kind === 'story') l.push({ i: 'story', t: 'Postar o story', s: q, b: 'Ver modelos', ir: '#divulgar/stories', d: k.day, hoje: n <= 0, tar: k }); else l.push({ i: 'video', t: 'Enviar o vídeo', s: n > 1 ? `Até ${dm(k.day)}` : q, b: 'Enviar vídeo', ir: '#videos', d: k.day, hoje: n <= 0, tar: k }); }
   const fim = S.d.people.filter(p => situacao(p)[2] === 'testando' && Date.parse(p.trial_until) - agora() < 7 * 864e5).length;
   const a = l.sort((x, y) => x.d < y.d ? -1 : 1).filter((x, i, t) => t.findIndex(y => y.i === x.i) === i);
