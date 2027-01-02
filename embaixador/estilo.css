@@ -142,3 +142,8 @@ input[type=range]{touch-action:pan-y}
 .print{position:relative;margin:14px auto 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}.print img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover}.print.ico{width:180px}.print.ico img{aspect-ratio:224/190}
 .print i{position:absolute;border:3px solid var(--ac);border-radius:16px}
 .portao.solto{padding:0 0 40px}.portao.solto .pil{margin-top:4px}
+
+/* entrar com Google ou Apple, como no app do Obtura */
+.social{display:grid;place-items:center;height:50px;border-radius:25px;border:1px solid var(--line);background:#FFF;color:#1F1F1F;text-decoration:none}.social+.social{margin-top:12px}.social.apple{background:#262626;border-color:#262626;color:#FFF}.social span{display:grid;grid-template-columns:20px 171px;gap:10px;align-items:center;text-align:left}.social svg{width:20px;height:20px;display:block}.social b{font-weight:600;font-size:16px;white-space:nowrap}
+@media(hover:hover){.social:hover{background:#F4F2EE}.social.apple:hover{background:#343434}}
+.ouem{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:22px 0 0;color:var(--mut);font-size:15px}.ouem:before,.ouem:after{content:"";height:1px;background:var(--line)}
